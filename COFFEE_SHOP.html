@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0c0a1a">
+<title>Coffee Paradise – Premium Coffee · Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --bg:#0c0a1a;--bg2:#110e24;--bg3:#16122e;--bg4:#1c1838;
+  --pri:#7c3aed;--pri2:#9d5cf5;--pri3:#c4a3fa;
+  --acc:#f59e0b;--acc2:#fbbf24;--acc3:#fde68a;
+  --pink:#ec4899;--teal:#06b6d4;--grn:#10b981;--red:#ef4444;
+  --text:#f1f0ff;--muted:#7c7a99;--border:#ffffff10;--border2:#ffffff18;
+  --card:#ffffff06;
+  --grad:linear-gradient(135deg,var(--pri),var(--pink));
+  --grad2:linear-gradient(135deg,var(--acc),var(--pri2));
+  --grad3:linear-gradient(135deg,var(--teal),var(--grn));
+  --neon-grad:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b,#10b981,#06b6d4,#7c3aed);
+  --font-d:'Playfair Display',serif;
+  --font-b:'Plus Jakarta Sans',sans-serif;
+  --font-s:'Bebas Neue',cursive;
+  --nav-h:68px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}a{text-decoration:none;color:inherit;}
+button{font-family:var(--font-b);cursor:pointer;}input,select,textarea{font-family:var(--font-b);}
+
+/* ANIMATIONS */
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes neonFlow{0%{background-position:0%}100%{background-position:200%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes slideInL{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes starPop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes authStep{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 20px #7c3aed44}50%{box-shadow:0 0 40px #7c3aed88}}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,15px) scale(.95)}}
+@keyframes particle{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) translateX(var(--dx)) scale(0)}}
+
+/* NEON TEXT */
+.neon{background:var(--neon-grad);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:neonFlow 3s linear infinite;}
+.gold{background:linear-gradient(135deg,var(--acc),var(--acc2),var(--acc3),var(--acc2));background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.btn-neon{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;border:none;color:#fff;font-weight:700;border-radius:30px;cursor:pointer;transition:.2s;}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 8px 25px #7c3aed44;}
+.btn-neon:active{transform:scale(.97);}
+.neon-border{border:2px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--neon-grad) border-box;}
+
+/* BG */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999;}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15;}
+.o1{width:500px;height:500px;background:var(--pri);top:-15%;left:-10%;animation:orbFloat 18s ease-in-out infinite;}
+.o2{width:400px;height:400px;background:var(--pink);bottom:-10%;right:-10%;animation:orbFloat 22s ease-in-out infinite reverse;}
+.o3{width:300px;height:300px;background:var(--teal);top:40%;left:60%;animation:orbFloat 16s ease-in-out infinite 5s;}
+.o4{width:250px;height:250px;background:var(--acc);top:20%;right:20%;animation:orbFloat 20s ease-in-out infinite 8s;}
+#ptcl{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+/* NEON STRIPE */
+.neon-stripe{height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+
+/* AUTH */
+#auth-wrapper{position:fixed;inset:0;z-index:9000;overflow-y:auto;background:radial-gradient(ellipse at 30% 30%,#1a0a35,#0c0a1a);}
+.auth-stage{display:none;min-height:100svh;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:20px;}
+.auth-stage.active{display:flex;animation:fadeIn .4s ease;}
+.auth-brand{text-align:center;}
+.auth-logo{font-size:clamp(3rem,10vw,4.5rem);animation:float 3s ease-in-out infinite;display:block;filter:drop-shadow(0 0 20px #7c3aed88);}
+.auth-title{font-family:var(--font-d);font-size:clamp(2rem,6vw,2.8rem);font-weight:700;margin-top:6px;font-style:italic;}
+.auth-sub{color:var(--muted);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.auth-card{width:100%;max-width:460px;background:#ffffff05;backdrop-filter:blur(30px);border-radius:22px;border:1px solid var(--border2);position:relative;overflow:hidden;}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.auth-card-inner{padding:clamp(24px,5vw,36px);}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:22px;gap:1px;background:var(--border);}
+.rtab{padding:13px;text-align:center;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--muted);background:var(--bg2);border:none;transition:.3s;}
+.rtab.active{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;}
+.lfield{margin-bottom:16px;}
+.lfield label{display:block;font-size:.68rem;font-weight:600;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:1.5px;}
+.lfield input{width:100%;background:#ffffff08;border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;color:var(--text);font-size:.92rem;outline:none;transition:.3s;}
+.lfield input:focus{border-color:var(--pri2);box-shadow:0 0 0 3px #7c3aed20;}
+.input-group{position:relative;}
+.input-group input{padding-right:46px;}
+.input-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;cursor:pointer;}
+.input-icon:hover{color:var(--acc);}
+.demo-box{background:#7c3aed08;border:1px dashed #7c3aed30;border-radius:12px;padding:14px;margin-top:16px;font-size:.75rem;color:var(--muted);}
+.demo-box p{margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+.demo-cred{color:var(--acc2);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.btn-primary{width:100%;padding:14px;border:none;border-radius:13px;font-size:.95rem;font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;transition:.2s;letter-spacing:.5px;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px #7c3aed44;}
+.btn-ghost-g{width:100%;padding:12px;border:1.5px solid var(--border2);border-radius:13px;background:transparent;color:var(--pri3);font-size:.88rem;font-weight:500;margin-top:8px;transition:.3s;}
+.btn-ghost-g:hover{background:var(--border);border-color:var(--pri2);}
+/* OTP */
+.otp-display-card{background:linear-gradient(135deg,#7c3aed15,#ec489915);border:1px solid #7c3aed30;border-radius:16px;padding:16px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden;}
+.otp-display-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.otp-display-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px;}
+.otp-display-code{font-family:var(--font-s);font-size:2.5rem;letter-spacing:12px;background:var(--neon-grad);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:neonFlow 2s linear infinite;}
+.otp-display-note{font-size:.68rem;color:var(--muted);margin-top:6px;}
+.otp-method-tabs{display:flex;gap:8px;margin-bottom:18px;}
+.otp-mtab{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:.8rem;font-weight:600;transition:.3s;text-align:center;}
+.otp-mtab.active{border-color:var(--pri2);color:var(--pri3);background:#7c3aed15;}
+.otp-sent-info{background:#10b98120;border:1px solid #10b98130;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:.82rem;color:#10b981;display:flex;align-items:center;gap:10px;}
+.otp-boxes{display:flex;gap:10px;justify-content:center;margin:14px 0;}
+.otp-box{width:50px;height:54px;border-radius:12px;border:2px solid var(--border);background:#ffffff08;color:var(--text);font-size:1.4rem;font-weight:700;text-align:center;outline:none;transition:.3s;}
+.otp-box:focus{border-color:var(--pri2);background:#7c3aed0a;box-shadow:0 0 0 3px #7c3aed18;animation:glowPulse 1s ease infinite;}
+.otp-box.filled{border-color:var(--grn);color:var(--acc2);}
+.otp-timer{text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+.otp-timer b{color:var(--pri3);}
+.resend-btn{background:none;border:none;color:var(--pri3);font-size:.78rem;font-weight:600;text-decoration:underline;cursor:pointer;}
+.resend-btn:disabled{color:var(--muted);cursor:not-allowed;text-decoration:none;}
+.scan-container{height:4px;background:#ffffff06;border-radius:10px;overflow:hidden;margin:10px 0;position:relative;}
+.scan-bar{height:100%;background:var(--neon-grad);background-size:200%;border-radius:10px;transition:width .5s ease;animation:neonFlow 2s linear infinite;}
+/* AUTHZ */
+.authz-container{width:100%;max-width:680px;padding:clamp(20px,4vw,40px);}
+.authz-header{text-align:center;margin-bottom:clamp(20px,4vw,36px);}
+.authz-header h2{font-family:var(--font-d);font-size:clamp(1.6rem,4vw,2.2rem);font-style:italic;font-weight:700;}
+.authz-header p{color:var(--muted);font-size:.82rem;margin-top:5px;}
+.authz-vs-badge{display:flex;align-items:center;gap:12px;background:#7c3aed08;border:1px solid #7c3aed20;border-radius:14px;padding:14px;margin:clamp(14px,3vw,22px) 0;}
+.avb-col{flex:1;text-align:center;}
+.avb-title{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:5px;}
+.avb-val{font-weight:700;font-size:.85rem;}
+.avb-authn{color:var(--grn);}
+.avb-authz{color:var(--acc2);}
+.avb-divider{width:1px;background:var(--border2);align-self:stretch;}
+.authz-timeline{position:relative;display:flex;flex-direction:column;}
+.authz-timeline::before{content:'';position:absolute;left:clamp(22px,4vw,30px);top:0;bottom:0;width:2px;background:var(--neon-grad);opacity:.3;}
+.authz-step{display:flex;gap:clamp(14px,3vw,18px);align-items:flex-start;padding:clamp(12px,2vw,18px) 0;opacity:0;transform:translateX(-20px);}
+.authz-step.visible{animation:authStep .5s ease forwards;}
+.authz-step-icon{width:clamp(42px,8vw,56px);height:clamp(42px,8vw,56px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(1rem,3vw,1.4rem);flex-shrink:0;position:relative;z-index:1;}
+.authz-step-icon.authn{background:linear-gradient(135deg,#10b981,#06b6d4);border:2px solid #10b98150;}
+.authz-step-icon.authz{background:linear-gradient(135deg,#f59e0b,#ec4899);border:2px solid #f59e0b50;}
+.authz-step-icon.success{background:linear-gradient(135deg,var(--pri),var(--pri2));border:2px solid #7c3aed50;}
+.authz-step-content{flex:1;min-width:0;padding-top:6px;}
+.authz-step-title{font-weight:700;font-size:clamp(.85rem,2vw,.95rem);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.authz-badge{padding:3px 10px;border-radius:20px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.badge-authn{background:#10b98120;color:#10b981;border:1px solid #10b98140;}
+.badge-authz{background:#f59e0b20;color:var(--acc2);border:1px solid #f59e0b40;}
+.badge-success{background:#7c3aed20;color:var(--pri3);border:1px solid #7c3aed40;}
+.authz-step-desc{font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.6;}
+.verify-badge{display:inline-flex;align-items:center;gap:5px;background:#10b98120;border:1px solid #10b98140;padding:5px 12px;border-radius:20px;font-size:.7rem;font-weight:600;color:#10b981;margin-top:7px;}
+.continue-btn{width:100%;padding:14px;border:none;border-radius:13px;font-size:.95rem;font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;margin-top:clamp(14px,3vw,22px);transition:.2s;}
+.continue-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #7c3aed44;}
+
+/* MAIN NAV */
+#user-app{display:none;}
+.main-nav{position:sticky;top:0;z-index:500;background:#0c0a1aee;backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,4vw,28px);height:var(--nav-h);gap:12px;}
+.nav-logo{font-family:var(--font-d);font-size:clamp(1.1rem,3vw,1.4rem);font-style:italic;font-weight:700;}
+.nav-links{display:flex;gap:clamp(14px,2vw,24px);list-style:none;}
+.nav-links a{color:var(--muted);font-size:.8rem;font-weight:500;transition:.2s;cursor:pointer;}
+.nav-links a:hover{color:var(--pri3);}
+.nav-right{display:flex;align-items:center;gap:7px;}
+.pts-pill{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;white-space:nowrap;border:none;cursor:pointer;}
+.pts-pill:hover{transform:scale(1.05);}
+.cart-btn-nav{background:#7c3aed18;border:1px solid #7c3aed30;color:var(--pri3);padding:8px 14px;border-radius:20px;font-weight:600;font-size:.82rem;transition:.2s;}
+.cart-btn-nav:hover{background:var(--pri);color:#fff;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;cursor:pointer;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--pri3);border-radius:2px;transition:.3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;z-index:490;background:#0c0a1aff;backdrop-filter:blur(30px);flex-direction:column;padding:20px;gap:4px;overflow-y:auto;animation:slideUp .3s ease;}
+.mobile-menu.open{display:flex;}
+.mob-link{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;color:var(--muted);font-weight:500;font-size:.92rem;cursor:pointer;transition:.2s;border:none;background:transparent;text-align:left;width:100%;}
+.mob-link:hover,.mob-link.danger{background:#7c3aed10;color:var(--pri3);}
+.mob-link.danger{color:#ef4444;background:#ef444410;}
+.mob-link span{font-size:1.3rem;}
+.mob-divider{height:1px;background:var(--border);margin:8px 0;}
+/* Bottom nav */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:490;height:66px;background:#0c0a1aff;backdrop-filter:blur(24px);border-top:1px solid var(--border);align-items:center;justify-content:space-around;padding:0 8px;}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:12px;cursor:pointer;border:none;background:transparent;flex:1;min-width:0;}
+.bnav-item .bnav-ico{font-size:1.2rem;line-height:1;}
+.bnav-item .bnav-lbl{font-size:.5rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;white-space:nowrap;}
+.bnav-item.active .bnav-lbl,.bnav-item.active .bnav-ico{filter:drop-shadow(0 0 6px var(--pri2));}
+
+/* HERO */
+.hero{min-height:calc(100svh - var(--nav-h));display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(40px,8vw,80px) clamp(16px,5vw,40px);position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 60%,#7c3aed18,transparent 55%),radial-gradient(ellipse at 75% 25%,#ec489912,transparent 50%),linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#7c3aed08 1px,transparent 1px),linear-gradient(90deg,#7c3aed08 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:750px;width:100%;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#7c3aed10;border:1px solid #7c3aed25;border-radius:30px;padding:7px 18px;font-size:clamp(.68rem,.8vw+.3rem,.78rem);font-weight:600;color:var(--muted);margin-bottom:clamp(14px,3vw,26px);letter-spacing:.5px;animation:fadeUp .6s ease both;}
+.hero-h1{font-family:var(--font-d);font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.05;margin-bottom:clamp(12px,2vw,18px);animation:fadeUp .7s ease .1s both;font-weight:700;}
+.hero-sub{color:var(--muted);font-size:clamp(.85rem,1.5vw,1rem);line-height:1.75;margin-bottom:clamp(22px,4vw,34px);animation:fadeUp .7s ease .2s both;}
+.hero-btns{display:flex;gap:clamp(8px,2vw,12px);justify-content:center;flex-wrap:wrap;animation:fadeUp .7s ease .3s both;}
+.btn-grad{padding:clamp(12px,2vw,15px) clamp(22px,4vw,32px);border:none;border-radius:30px;font-size:clamp(.85rem,1.5vw,.95rem);font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;white-space:nowrap;}
+.btn-grad:hover{transform:translateY(-3px);box-shadow:0 10px 30px #7c3aed44;}
+.btn-outline{padding:clamp(12px,2vw,15px) clamp(22px,4vw,32px);border-radius:30px;font-size:clamp(.85rem,1.5vw,.95rem);font-weight:500;background:transparent;color:var(--text);border:1.5px solid var(--border2);transition:.2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline:hover{border-color:var(--pri2);color:var(--pri3);}
+.hero-stats{display:flex;gap:clamp(24px,5vw,48px);justify-content:center;flex-wrap:wrap;margin-top:clamp(36px,6vw,56px);animation:fadeUp .7s ease .4s both;}
+.hstat-n{font-family:var(--font-d);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;font-style:italic;}
+.hstat-l{font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:3px;}
+.float-ico{position:absolute;font-size:clamp(2.5rem,7vw,4.5rem);opacity:.06;animation:float 5s ease-in-out infinite;pointer-events:none;z-index:1;}
+
+/* SECTIONS */
+.section{padding:clamp(50px,8vw,88px) clamp(16px,4vw,32px);max-width:1300px;margin:0 auto;width:100%;}
+.sec-hd{text-align:center;margin-bottom:clamp(26px,5vw,46px);}
+.sec-hd h2{font-family:var(--font-d);font-size:clamp(1.7rem,4vw,2.5rem);font-style:italic;font-weight:700;margin-bottom:8px;color:var(--text);}
+.sec-hd p{color:var(--muted);font-size:clamp(.78rem,1.2vw,.86rem);letter-spacing:.5px;}
+.sec-label{display:inline-block;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--pri3);background:#7c3aed12;border:1px solid #7c3aed25;padding:4px 14px;border-radius:20px;margin-bottom:10px;}
+
+/* DIVIDER */
+.neon-div{height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+
+/* SEARCH */
+.search-bar-wrap{display:flex;justify-content:center;margin-bottom:clamp(14px,3vw,22px);}
+.search-bar{width:100%;max-width:500px;background:#ffffff08;border:1.5px solid var(--border);border-radius:30px;padding:12px 22px;color:var(--text);font-size:.9rem;outline:none;transition:.3s;}
+.search-bar::placeholder{color:#4a3a6a;}
+.search-bar:focus{border-color:var(--pri2);box-shadow:0 0 0 3px #7c3aed18;}
+.fbar{display:flex;gap:8px;justify-content:flex-start;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:clamp(18px,3vw,28px);}
+.fbar::-webkit-scrollbar{display:none;}
+.ftab{padding:8px 18px;border-radius:30px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-weight:500;font-size:.78rem;white-space:nowrap;flex-shrink:0;transition:.2s;}
+.ftab.active,.ftab:hover{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;border-color:transparent;}
+
+/* MENU GRID */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,38vw,210px),1fr));gap:clamp(12px,2vw,16px);}
+.mcard{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:.3s;cursor:pointer;animation:fadeUp .4s ease both;position:relative;}
+.mcard:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 0 0 2px var(--pri2),0 14px 36px #7c3aed18;}
+.mcard-img{height:clamp(88px,18vw,115px);display:flex;align-items:center;justify-content:center;font-size:clamp(2.5rem,8vw,3rem);background:var(--bg2);position:relative;overflow:hidden;}
+.mcard-img::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#7c3aed08,transparent);}
+.mcard-badge{position:absolute;top:8px;right:8px;font-size:.56rem;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;}
+.mcard-body{padding:clamp(10px,2vw,14px);}
+.mcard-cat{font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--pri3);margin-bottom:3px;}
+.mcard-name{font-weight:600;font-size:clamp(.8rem,1.5vw,.86rem);color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mcard-desc{font-size:.67rem;color:var(--muted);margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;}
+.mcard-rating{display:flex;align-items:center;gap:4px;margin-bottom:7px;}
+.stars{font-size:.7rem;}
+.rating-val{font-size:.63rem;color:var(--muted);}
+.mcard-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.mcard-price{font-weight:700;font-size:clamp(.9rem,2vw,1rem);color:var(--acc2);}
+.add-btn{padding:clamp(5px,1vw,7px) clamp(10px,2vw,13px);border:none;border-radius:11px;font-weight:700;font-size:clamp(.66rem,1.2vw,.74rem);background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;flex-shrink:0;transition:.2s;}
+.add-btn:hover{transform:scale(1.07);}
+.add-btn:active{transform:scale(.9);}
+.oos-tag{font-size:.63rem;font-weight:600;color:var(--red);background:#ef444412;padding:4px 8px;border-radius:10px;border:1px solid #ef444425;}
+.rate-btn{background:none;border:none;font-size:.8rem;cursor:pointer;padding:0;transition:.2s;}
+.rate-btn:hover{transform:scale(1.2);}
+
+/* Pagination */
+.pagination{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:clamp(22px,4vw,36px);align-items:center;}
+.pg-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-weight:600;font-size:.8rem;transition:.2s;}
+.pg-btn.active,.pg-btn:hover{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;border-color:transparent;}
+.pg-info{font-size:.7rem;color:var(--muted);padding:0 8px;}
+
+/* RATING MODAL */
+.rating-modal{display:none;position:fixed;inset:0;background:#000000cc;z-index:910;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px);}
+.rating-modal.open{display:flex;}
+.rating-box{background:var(--bg2);border-radius:24px;width:100%;max-width:360px;padding:clamp(22px,5vw,34px);border:1px solid var(--border2);animation:zoomIn .3s cubic-bezier(.34,1.56,.64,1);text-align:center;position:relative;overflow:hidden;}
+.rating-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.rating-title{font-family:var(--font-d);font-size:1.4rem;font-style:italic;font-weight:700;margin-bottom:5px;}
+.rating-item-name{color:var(--acc2);font-weight:600;margin-bottom:14px;}
+.rating-stars{display:flex;justify-content:center;gap:10px;margin-bottom:18px;}
+.rstar{font-size:2.2rem;cursor:pointer;transition:.2s;filter:grayscale(1) opacity(.4);}
+.rstar.active,.rstar:hover{filter:none;animation:starPop .3s ease;}
+.rating-msg{font-size:.82rem;color:var(--muted);margin-bottom:14px;min-height:20px;}
+.submit-rating-btn{padding:12px 26px;border:none;border-radius:12px;font-weight:700;font-size:.9rem;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;transition:.2s;}
+
+/* CART */
+.overlay{display:none;position:fixed;inset:0;background:#00000088;z-index:800;backdrop-filter:blur(8px);}
+.overlay.open{display:block;animation:fadeIn .2s ease;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;z-index:801;width:min(400px,100vw);background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);}
+.cart-drawer.open{transform:translateX(0);}
+.cart-hd{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,3vw,20px) clamp(16px,4vw,22px);border-bottom:1px solid var(--border);}
+.cart-hd h3{font-family:var(--font-d);font-size:clamp(1.1rem,3vw,1.3rem);font-style:italic;font-weight:700;}
+.close-x{background:none;border:none;color:var(--muted);font-size:1.4rem;padding:4px;transition:.2s;}
+.close-x:hover{color:var(--pri3);}
+.cart-body{flex:1;overflow-y:auto;padding:clamp(12px,3vw,18px);}
+.ci{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);}
+.ci:last-child{border:none;}
+.ci-e{font-size:clamp(1.6rem,4vw,2rem);flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}
+.ci-nm{font-weight:600;font-size:clamp(.78rem,1.5vw,.84rem);}
+.ci-pr{font-size:.7rem;color:var(--acc2);margin-top:2px;}
+.qty-w{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.qbtn{width:27px;height:27px;border-radius:50%;border:none;color:#fff;font-size:.9rem;font-weight:700;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;display:flex;align-items:center;justify-content:center;}
+.qnum{font-weight:700;min-width:18px;text-align:center;font-size:.85rem;}
+.cart-footer{flex-shrink:0;padding:clamp(14px,3vw,20px) clamp(16px,4vw,22px);border-top:1px solid var(--border);}
+.tot-r{display:flex;justify-content:space-between;padding:4px 0;font-size:.82rem;color:var(--muted);}
+.tot-r.grand{font-weight:700;font-size:clamp(.88rem,2vw,1rem);color:var(--text);border-top:1px solid var(--border);padding-top:10px;margin-top:6px;}
+.pay-cart-btn{width:100%;padding:14px;border:none;border-radius:13px;font-size:.9rem;font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;margin-top:12px;}
+.wa-cart-btn{width:100%;padding:11px;border-radius:13px;border:1.5px solid #25d36640;background:#25d36610;color:#25d366;font-weight:600;font-size:.84rem;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;transition:.2s;}
+.wa-cart-btn:hover{background:#25d36618;}
+
+/* PAYMENT MODAL */
+.modal-wrap{display:none;position:fixed;inset:0;background:#000000cc;z-index:900;align-items:center;justify-content:center;padding:clamp(10px,3vw,20px);backdrop-filter:blur(14px);}
+.modal-wrap.open{display:flex;}
+.modal-box{background:var(--bg2);border-radius:22px;width:100%;max-width:480px;border:1px solid var(--border);max-height:92svh;overflow-y:auto;animation:zoomIn .3s cubic-bezier(.34,1.56,.64,1);}
+.modal-inner{padding:clamp(20px,4vw,28px);}
+.modal-title{font-family:var(--font-d);font-size:clamp(1.2rem,3vw,1.4rem);font-style:italic;font-weight:700;margin-bottom:18px;}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.popt{border:1.5px solid var(--border);border-radius:13px;padding:clamp(10px,2vw,14px);text-align:center;cursor:pointer;transition:.3s;background:var(--card);}
+.popt:hover,.popt.sel{border-color:var(--pri2);background:#7c3aed0a;}
+.popt-ico{font-size:clamp(1.4rem,3vw,1.7rem);margin-bottom:4px;}
+.popt-nm{font-size:.7rem;font-weight:600;color:var(--muted);}
+.form-g2{margin-bottom:12px;}
+.form-g2 label{display:block;font-size:.65rem;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1.2px;}
+.form-g2 input,.form-g2 select{width:100%;background:#ffffff07;border:1.5px solid var(--border);border-radius:11px;padding:clamp(9px,2vw,12px) 14px;color:var(--text);font-size:clamp(.82rem,1.5vw,.88rem);outline:none;transition:.3s;}
+.form-g2 input:focus,.form-g2 select:focus{border-color:var(--pri2);box-shadow:0 0 0 3px #7c3aed14;}
+.form-g2 select option{background:var(--bg2);}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pay-summary{background:var(--card);border-radius:13px;padding:clamp(12px,2vw,16px);margin-bottom:14px;border:1px solid var(--border);}
+.pay-sum-r{display:flex;justify-content:space-between;padding:4px 0;font-size:.8rem;color:var(--muted);}
+.pay-sum-r.grand{font-weight:700;font-size:clamp(.88rem,1.5vw,.94rem);color:var(--text);border-top:1px solid var(--border);padding-top:9px;margin-top:5px;}
+.confirm-btn{width:100%;padding:14px;border:none;border-radius:13px;font-size:.9rem;font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;transition:.2s;}
+.cancel-modal-btn{width:100%;padding:11px;border:1px solid var(--border);border-radius:13px;background:transparent;color:var(--muted);margin-top:8px;font-size:.84rem;transition:.2s;}
+.cancel-modal-btn:hover{border-color:#ef444440;color:var(--red);}
+
+/* SUCCESS MODAL */
+.success-wrap{display:none;position:fixed;inset:0;background:#000000ee;z-index:950;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(18px);}
+.success-wrap.open{display:flex;}
+.success-box{background:var(--bg2);border-radius:24px;width:100%;max-width:400px;padding:clamp(26px,6vw,42px);text-align:center;border:1px solid var(--border2);animation:zoomIn .4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.success-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.suc-ico{font-size:clamp(3rem,8vw,3.8rem);animation:bounce 1.5s ease infinite;display:block;margin-bottom:12px;}
+.suc-h2{font-family:var(--font-d);font-size:clamp(1.4rem,4vw,1.9rem);font-style:italic;font-weight:700;margin-bottom:8px;}
+.suc-p{color:var(--muted);font-size:clamp(.8rem,1.5vw,.86rem);line-height:1.7;margin-bottom:18px;}
+.suc-order-card{background:#7c3aed08;border-radius:12px;padding:clamp(12px,3vw,14px);margin-bottom:18px;border:1px solid #7c3aed25;}
+.suc-order-id{color:var(--acc2);font-weight:700;font-size:clamp(.88rem,2vw,1rem);font-family:var(--font-s);letter-spacing:2px;margin-bottom:5px;}
+.suc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+/* POINTS POPUP */
+.pts-popup{display:none;position:fixed;top:78px;right:16px;z-index:600;background:var(--bg2);border-radius:20px;border:1px solid var(--border2);padding:18px;width:270px;animation:fadeUp .3s ease;box-shadow:0 20px 60px #00000088;}
+.pts-popup.open{display:block;}
+.pts-popup::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:20px 20px 0 0;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.pts-popup-h{font-family:var(--font-d);font-size:1.1rem;font-style:italic;font-weight:700;margin-bottom:12px;}
+.pts-big{font-size:2.4rem;font-weight:700;font-family:var(--font-d);font-style:italic;margin-bottom:3px;}
+.pts-bar-wrap{height:9px;background:#ffffff08;border-radius:10px;overflow:hidden;margin:10px 0;}
+.pts-bar-fill{height:100%;border-radius:10px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;transition:width 1s ease;}
+.pts-milestone{display:flex;justify-content:space-between;font-size:.63rem;color:var(--muted);}
+.pts-history{margin-top:12px;}
+.ph-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:.74rem;}
+.ph-row:last-child{border:none;}
+.ph-plus{color:var(--grn);font-weight:700;min-width:38px;}
+.ph-minus{color:var(--red);font-weight:700;min-width:38px;}
+
+/* DASHBOARD */
+.udash{padding:clamp(40px,6vw,68px) clamp(16px,4vw,32px);background:var(--bg2);}
+.udash-inner{max-width:1000px;margin:0 auto;}
+.udash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(130px,33vw,180px),1fr));gap:clamp(10px,2vw,15px);margin-bottom:clamp(18px,4vw,28px);}
+.ustat{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,22px);border:1px solid var(--border);text-align:center;animation:fadeUp .4s ease both;transition:.3s;position:relative;overflow:hidden;}
+.ustat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;}
+.ustat:hover{border-color:transparent;box-shadow:0 0 0 2px var(--pri2),0 8px 25px #7c3aed12;}
+.ustat-ico{font-size:clamp(1.3rem,3vw,1.6rem);margin-bottom:7px;}
+.ustat-v{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;color:var(--acc2);font-family:var(--font-d);font-style:italic;}
+.ustat-l{font-size:.63rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:1px;}
+.upanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(14px,3vw,20px);}
+.upanel{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,22px);border:1px solid var(--border);}
+.upanel-t{font-weight:600;font-size:clamp(.82rem,1.5vw,.9rem);margin-bottom:14px;}
+.lbar-track{height:7px;background:#ffffff06;border-radius:10px;overflow:hidden;margin:10px 0;}
+.lbar-fill{height:100%;border-radius:10px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.past-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);}
+.past-row:last-child{border:none;}
+.past-nm{font-size:clamp(.78rem,1.5vw,.82rem);font-weight:600;flex:1;}
+.past-date{font-size:.61rem;color:var(--muted);}
+.past-pr{font-weight:700;color:var(--acc2);font-size:.8rem;}
+.reorder-btn{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;border:none;color:#fff;padding:5px 10px;border-radius:10px;font-size:.63rem;font-weight:700;}
+
+/* ===== USER SETTINGS PANEL ===== */
+.settings-panel{display:none;position:fixed;inset:0;background:#000000cc;z-index:905;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px);}
+.settings-panel.open{display:flex;}
+.settings-box{background:var(--bg2);border-radius:24px;width:100%;max-width:520px;border:1px solid var(--border2);position:relative;overflow:hidden;max-height:92svh;overflow-y:auto;animation:zoomIn .3s cubic-bezier(.34,1.56,.64,1);}
+.settings-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;}
+.settings-inner{padding:clamp(22px,4vw,32px);}
+.settings-title{font-family:var(--font-d);font-size:1.6rem;font-style:italic;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.settings-section{margin-bottom:22px;}
+.settings-section-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--card);border-radius:12px;margin-bottom:8px;gap:12px;}
+.settings-row:last-child{margin-bottom:0;}
+.sr-text h4{font-weight:600;font-size:.86rem;}
+.sr-text p{font-size:.7rem;color:var(--muted);margin-top:2px;}
+.toggle{width:42px;height:22px;border-radius:11px;background:#ffffff10;cursor:pointer;position:relative;border:none;transition:.3s;flex-shrink:0;}
+.toggle.on{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.3s;}
+.toggle.on::after{left:23px;}
+.settings-input-row{margin-bottom:10px;}
+.settings-input-row label{display:block;font-size:.65rem;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;}
+.settings-input-row input,.settings-input-row select{width:100%;background:#ffffff07;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:.88rem;outline:none;transition:.3s;}
+.settings-input-row input:focus,.settings-input-row select:focus{border-color:var(--pri2);}
+.settings-input-row select option{background:var(--bg2);}
+.theme-swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.tswatch{width:32px;height:32px;border-radius:50%;cursor:pointer;transition:.2s;border:3px solid transparent;}
+.tswatch.active{border-color:#fff;transform:scale(1.1);}
+.settings-save-btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:.92rem;font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;margin-top:16px;}
+.danger-zone{background:#ef444408;border:1px solid #ef444420;border-radius:14px;padding:16px;margin-top:16px;}
+.danger-zone h4{color:var(--red);font-size:.8rem;font-weight:700;margin-bottom:10px;}
+.danger-btn-red{padding:9px 16px;border-radius:10px;border:1px solid #ef444430;background:#ef444412;color:var(--red);font-size:.78rem;font-weight:600;transition:.2s;cursor:pointer;}
+.danger-btn-red:hover{background:#ef444425;}
+
+/* TRACKING */
+.track-section{padding:clamp(40px,6vw,68px) clamp(16px,4vw,32px);background:var(--bg);}
+.track-inner{max-width:900px;margin:0 auto;}
+.obar{background:var(--card);border-radius:18px;padding:clamp(14px,3vw,20px) clamp(16px,4vw,24px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:clamp(14px,3vw,24px);border:1px solid var(--border);}
+.obar-id{font-family:var(--font-s);font-size:clamp(1rem,2vw,1.2rem);color:var(--acc2);letter-spacing:2px;}
+.eta-chip{padding:8px 16px;border-radius:20px;font-weight:700;font-size:.82rem;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;}
+.steps-row{display:flex;overflow-x:auto;margin-bottom:clamp(14px,3vw,24px);padding-bottom:4px;scrollbar-width:none;}
+.steps-row::-webkit-scrollbar{display:none;}
+.step{flex:1;min-width:clamp(75px,18vw,105px);text-align:center;position:relative;}
+.step::after{content:'';position:absolute;top:17px;left:50%;width:100%;height:2px;background:var(--border);z-index:0;}
+.step:last-child::after{display:none;}
+.step-c{width:clamp(30px,7vw,38px);height:clamp(30px,7vw,38px);border-radius:50%;border:2px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:clamp(.8rem,1.5vw,.9rem);margin:0 auto 6px;position:relative;z-index:1;}
+.step.done .step-c{background:linear-gradient(135deg,var(--grn),var(--teal));border-color:transparent;}
+.step.active .step-c{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;border-color:transparent;}
+.step-l{font-size:clamp(.58rem,.9vw+.3rem,.65rem);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.step.done .step-l,.step.active .step-l{color:var(--pri3);}
+#dmap{height:clamp(230px,38vw,320px);border-radius:18px;overflow:hidden;border:1px solid var(--border);margin-bottom:clamp(14px,3vw,20px);}
+.db-card{background:var(--card);border-radius:18px;padding:clamp(14px,3vw,20px);display:flex;align-items:center;gap:clamp(10px,2vw,16px);flex-wrap:wrap;border:1px solid var(--border);margin-bottom:clamp(10px,2vw,14px);}
+.db-ava{width:clamp(42px,9vw,52px);height:clamp(42px,9vw,52px);border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;font-size:clamp(1.2rem,3vw,1.5rem);flex-shrink:0;}
+.db-nm{font-weight:700;font-size:clamp(.85rem,1.5vw,.93rem);}
+.db-meta{font-size:clamp(.68rem,1.2vw,.73rem);color:var(--muted);margin-top:2px;}
+.db-rat{font-size:.73rem;color:var(--acc2);font-weight:600;margin-top:2px;}
+.link-a{padding:clamp(7px,1.5vw,9px) clamp(12px,2vw,15px);border-radius:18px;font-size:clamp(.7rem,1.2vw,.76rem);font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:.2s;}
+.call-a{background:#10b98112;border:1px solid #10b98130;color:var(--grn);}
+.wa-a{background:#25d36612;border:1px solid #25d36630;color:#25d366;}
+
+/* AREAS */
+.areas-section{padding:clamp(40px,6vw,68px) clamp(16px,4vw,32px);background:var(--bg2);}
+.areas-inner{max-width:1000px;margin:0 auto;}
+.area-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:clamp(16px,3vw,24px);}
+.achip{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:clamp(6px,1.5vw,8px) clamp(12px,2vw,15px);border-radius:20px;font-size:clamp(.68rem,1.2vw,.76rem);font-weight:500;cursor:pointer;transition:.2s;}
+.achip:hover{background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;border-color:transparent;}
+#hmap{height:clamp(260px,45vw,400px);border-radius:18px;overflow:hidden;border:1px solid var(--border);}
+
+/* ADMIN */
+#admin-app{display:none;}
+.admin-layout{display:flex;min-height:100svh;}
+.admin-sidebar{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);position:sticky;top:0;height:100svh;overflow-y:auto;display:flex;flex-direction:column;}
+.sb-logo{padding:16px;font-family:var(--font-d);font-size:1.1rem;font-style:italic;font-weight:700;color:var(--pri3);border-bottom:1px solid var(--border);}
+.sb-item{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--muted);border:none;background:transparent;text-align:left;width:100%;transition:.2s;}
+.sb-item:hover,.sb-item.active{color:var(--pri3);background:#7c3aed08;}
+.sb-badge{background:var(--red);color:#fff;font-size:.55rem;font-weight:700;padding:2px 5px;border-radius:10px;margin-left:auto;}
+.sb-bot{margin-top:auto;padding:14px;}
+.admin-content{flex:1;padding:clamp(16px,3vw,28px) clamp(16px,4vw,28px);min-height:100svh;overflow-x:hidden;}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(16px,3vw,26px);flex-wrap:wrap;gap:12px;}
+.admin-topbar h1{font-family:var(--font-d);font-size:clamp(1.3rem,3vw,1.8rem);font-style:italic;font-weight:700;}
+.admin-topbar h1 span{color:var(--pri3);}
+.astat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(125px,22vw,168px),1fr));gap:clamp(10px,2vw,14px);margin-bottom:clamp(16px,3vw,24px);}
+.astat{background:var(--card);border-radius:16px;padding:clamp(14px,2.5vw,20px);border:1px solid var(--border);transition:.3s;animation:fadeUp .4s ease both;position:relative;overflow:hidden;}
+.astat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;}
+.astat:hover{border-color:var(--pri2);}
+.astat-ico{font-size:clamp(1.2rem,2.5vw,1.5rem);margin-bottom:6px;}
+.astat-n{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:700;color:var(--acc2);font-family:var(--font-d);font-style:italic;margin-bottom:3px;}
+.astat-l{font-size:.63rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.astat-trend{font-size:.6rem;color:var(--grn);font-weight:600;margin-top:2px;}
+.apanel{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,24px);border:1px solid var(--border);margin-bottom:clamp(14px,2.5vw,18px);}
+.apanel-title{font-weight:600;font-size:clamp(.82rem,1.5vw,.9rem);margin-bottom:clamp(12px,2vw,16px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.apanel-title .rb{color:var(--pri3);}
+.admin-2col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(14px,2.5vw,18px);margin-bottom:clamp(14px,2.5vw,18px);}
+.item-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(155px,38%,235px),1fr));gap:clamp(10px,2vw,14px);}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.span2{grid-column:1/-1;}
+.fg label{font-size:.65rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.fg input,.fg select,.fg textarea{background:#ffffff07;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:clamp(.8rem,1.5vw,.86rem);outline:none;transition:.3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--pri2);}
+.fg select option{background:var(--bg2);}
+.fg textarea{resize:vertical;min-height:60px;}
+.rb-btn{padding:clamp(9px,2vw,11px) clamp(15px,3vw,20px);border:none;border-radius:12px;font-size:clamp(.8rem,1.5vw,.86rem);font-weight:700;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;transition:.2s;}
+.rb-btn:hover{transform:translateY(-1px);}
+.danger-btn{padding:7px 12px;border-radius:9px;border:1px solid #ef444430;background:#ef444412;color:var(--red);font-size:.7rem;font-weight:600;transition:.2s;}
+.danger-btn:hover{background:#ef444425;}
+.edit-btn{padding:7px 12px;border-radius:9px;border:1px solid #7c3aed30;background:#7c3aed12;color:var(--pri3);font-size:.7rem;font-weight:600;transition:.2s;}
+.edit-btn:hover{background:#7c3aed22;}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.items-table{width:100%;border-collapse:collapse;min-width:580px;}
+.items-table th{text-align:left;font-size:.61rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:10px 12px;border-bottom:1px solid var(--border);}
+.items-table td{padding:11px 12px;border-bottom:1px solid #ffffff04;font-size:.8rem;vertical-align:middle;}
+.items-table tr:hover td{background:#ffffff03;}
+.icat{color:var(--pri3);font-size:.61rem;font-weight:700;text-transform:uppercase;}
+.iprice{font-weight:700;color:var(--acc2);}
+.stock-on{color:var(--grn);font-size:.66rem;font-weight:700;}
+.stock-off{color:var(--red);font-size:.66rem;font-weight:700;}
+.td-acts{display:flex;gap:5px;flex-wrap:wrap;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bar-lbl{font-size:.7rem;color:var(--muted);width:clamp(65px,14vw,92px);text-align:right;flex-shrink:0;}
+.bar-track{flex:1;height:7px;background:#ffffff06;border-radius:10px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:10px;background:var(--neon-grad);background-size:200%;animation:neonFlow 2s linear infinite;width:var(--w);}
+.bar-val{font-size:.68rem;color:var(--muted);min-width:30px;}
+.orow{display:flex;align-items:center;gap:clamp(8px,2vw,12px);padding:clamp(9px,2vw,11px) 0;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.orow:last-child{border:none;}
+.oid{font-size:.7rem;font-weight:700;color:var(--acc2);min-width:88px;font-family:var(--font-s);letter-spacing:1px;}
+.ouser{font-size:.76rem;color:var(--muted);flex:1;min-width:75px;}
+.oamt{font-weight:700;color:var(--acc2);font-size:.8rem;}
+.ostatus{font-size:.62rem;padding:4px 10px;border-radius:10px;font-weight:700;}
+.s-new{background:#ef444418;color:var(--red);}
+.s-prep{background:#f59e0b18;color:var(--acc);}
+.s-out{background:#10b98118;color:var(--grn);}
+.s-done{background:#06b6d418;color:var(--teal);}
+.edit-modal{display:none;position:fixed;inset:0;background:#000000ee;z-index:955;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(14px);}
+.edit-modal.open{display:flex;}
+
+/* NOTIFICATION CENTER (Admin) */
+.notif-dot{position:absolute;top:-2px;right:-2px;width:10px;height:10px;background:var(--red);border-radius:50%;border:2px solid var(--bg2);}
+.notif-panel{display:none;position:fixed;top:56px;right:16px;z-index:600;background:var(--bg2);border-radius:18px;border:1px solid var(--border2);padding:16px;width:300px;animation:fadeUp .3s ease;box-shadow:0 20px 60px #00000088;max-height:400px;overflow-y:auto;}
+.notif-panel.open{display:block;}
+.notif-item{padding:10px;border-radius:10px;background:var(--card);margin-bottom:8px;cursor:pointer;transition:.2s;font-size:.78rem;}
+.notif-item:hover{background:#7c3aed10;}
+.notif-item:last-child{margin:0;}
+.notif-ico{margin-right:6px;}
+.notif-time{font-size:.62rem;color:var(--muted);margin-top:3px;}
+
+/* CHAT */
+.chat-float{position:fixed;bottom:clamp(78px,15vw,90px);right:clamp(14px,3vw,20px);z-index:700;}
+.ctoggle{width:clamp(46px,10vw,52px);height:clamp(46px,10vw,52px);border-radius:50%;border:none;font-size:clamp(1rem,2.5vw,1.2rem);background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;box-shadow:0 4px 20px #7c3aed55;}
+.cbox{display:none;position:absolute;bottom:clamp(58px,12vw,66px);right:0;width:clamp(260px,78vw,290px);background:var(--bg2);border-radius:18px;overflow:hidden;border:1px solid var(--border);}
+.cbox.open{display:block;animation:fadeUp .3s ease;}
+.chdr{padding:13px 16px;font-weight:700;font-size:.86rem;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;}
+.cbody{height:160px;overflow-y:auto;padding:10px;}
+.cmsg{background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:.73rem;color:var(--muted);animation:fadeUp .3s ease;line-height:1.5;}
+.cmsg.u{background:#7c3aed10;color:var(--pri3);text-align:right;}
+.cinp-row{display:flex;gap:6px;padding:9px;border-top:1px solid var(--border);}
+.cinp{flex:1;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:7px 12px;color:var(--text);font-size:.73rem;outline:none;}
+.cinp:focus{border-color:var(--pri2);}
+.csend{padding:7px 12px;border:none;border-radius:16px;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;font-weight:700;font-size:.73rem;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:clamp(136px,26vw,152px);right:clamp(14px,3vw,20px);z-index:700;width:clamp(42px,9vw,48px);height:clamp(42px,9vw,48px);border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(1rem,2.5vw,1.2rem);box-shadow:0 4px 18px #25d36655;animation:float 3.5s ease-in-out infinite;}
+
+/* TOAST */
+.toast{position:fixed;bottom:clamp(78px,15vw,28px);left:50%;transform:translateX(-50%) translateY(80px);padding:11px 22px;border-radius:30px;font-weight:600;font-size:clamp(.77rem,1.5vw,.83rem);z-index:9999;transition:.4s;opacity:0;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite;color:#fff;pointer-events:none;max-width:90vw;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* FOOTER */
+footer{background:#080614;border-top:1px solid var(--border);padding:clamp(40px,7vw,56px) clamp(16px,4vw,32px) clamp(80px,20vw,40px);}
+.footer-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(138px,38vw,195px),1fr));gap:clamp(26px,5vw,38px);max-width:1100px;margin:0 auto clamp(26px,5vw,38px);}
+.flogo{font-family:var(--font-d);font-size:clamp(1.2rem,3vw,1.5rem);font-style:italic;font-weight:700;margin-bottom:10px;}
+.fp{font-size:clamp(.72rem,1.2vw,.78rem);color:var(--muted);line-height:1.7;}
+.fh{font-weight:700;font-size:clamp(.68rem,1.2vw,.76rem);text-transform:uppercase;letter-spacing:2px;color:var(--pri3);margin-bottom:12px;}
+.fa{display:block;color:var(--muted);font-size:clamp(.71rem,1.2vw,.78rem);margin-bottom:7px;transition:.2s;cursor:pointer;}
+.fa:hover{color:var(--pri3);}
+.fci{display:flex;align-items:center;gap:7px;font-size:clamp(.71rem,1.2vw,.78rem);color:var(--muted);margin-bottom:7px;}
+.fsoc{display:flex;gap:8px;margin-top:12px;}
+.fsoc-i{width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.86rem;transition:.2s;}
+.fsoc-i:hover{border-color:var(--pri2);}
+.fbottom{border-top:1px solid var(--border);text-align:center;padding-top:18px;font-size:.68rem;color:var(--muted);max-width:1100px;margin:0 auto;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:#ffffff03;}
+::-webkit-scrollbar-thumb{border-radius:3px;background:linear-gradient(180deg,var(--pri),var(--pink));}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .admin-layout{flex-direction:column;}
+  .admin-sidebar{width:100%;height:auto;position:sticky;top:0;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border);}
+  .sb-logo{display:none;}
+  .sb-item{flex-direction:column;gap:3px;padding:11px 12px;font-size:.58rem;white-space:nowrap;min-width:fit-content;}
+  .sb-item span{font-size:1.1rem;}
+  .sb-badge{margin-left:0;}
+  .sb-bot{display:none;}
+  footer{padding-bottom:clamp(78px,18vw,90px);}
+}
+@media(max-width:480px){
+  .bottom-nav{display:flex!important;}
+  .chat-float{bottom:clamp(75px,18vw,90px);}
+  .wa-float{bottom:clamp(128px,31vw,150px);}
+  .toast{bottom:clamp(78px,20vw,88px);}
+  .admin-sidebar{display:none;}
+  .admin-content{padding:12px;}
+  .upanels{grid-template-columns:1fr;}
+  footer{padding-bottom:78px;}
+  .pts-popup{width:calc(100vw - 26px);right:13px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div id="ptcl"></div>
+
+<!-- ========== AUTH ========== -->
+<div id="auth-wrapper">
+  <!-- STAGE 1: LOGIN -->
+  <div class="auth-stage active" id="stage-login">
+    <div class="auth-brand">
+      <span class="auth-logo">☕</span>
+      <div class="auth-title neon">Coffee Paradise</div>
+      <div class="auth-sub">Premium Artisan Coffee · Hyderabad</div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-card-inner">
+        <div class="role-tabs">
+          <button class="rtab active" id="rtab-user" onclick="selectRole('user')">👤 User</button>
+          <button class="rtab" id="rtab-admin" onclick="selectRole('admin')">🛡️ Admin</button>
+        </div>
+        <div class="lfield"><label>📧 Email</label><div class="input-group"><input type="email" id="lemail" value="user@coffee.com" autocomplete="email" placeholder="you@example.com"/><span class="input-icon">✉️</span></div></div>
+        <div class="lfield"><label>📱 Mobile</label><div class="input-group"><input type="tel" id="lphone" value="9550700410" placeholder="+91 XXXXX XXXXX" maxlength="12"/><span class="input-icon">📞</span></div></div>
+        <div class="lfield"><label>🔑 Password</label><div class="input-group"><input type="password" id="lpass" value="user123" autocomplete="current-password" placeholder="••••••••"/><span class="input-icon" onclick="togglePass()" id="pass-eye">👁️</span></div></div>
+        <button class="btn-primary" onclick="proceedToOTP()">Continue to OTP Verification 🔐</button>
+        <div class="demo-box">
+          <p>👤 <b>User:</b> <span class="demo-cred" onclick="fillDemo('user')">user@coffee.com / user123</span></p>
+          <p>🛡️ <b>Admin:</b> <span class="demo-cred" onclick="fillDemo('admin')">admin@coffee.com / admin123</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: OTP -->
+  <div class="auth-stage" id="stage-otp">
+    <div class="auth-brand">
+      <span class="auth-logo" style="font-size:2.5rem">🔐</span>
+      <div class="auth-title neon">Verify Identity</div>
+      <div class="auth-sub">Multi-Factor Authentication</div>
+    </div>
+    <div class="auth-card" style="width:100%;max-width:430px;">
+      <div class="auth-card-inner">
+        <div style="margin-bottom:14px;"><div style="font-size:.66rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;">Verify via</div>
+          <div class="otp-method-tabs">
+            <button class="otp-mtab active" onclick="switchOTPMethod('mobile',this)">📱 Mobile</button>
+            <button class="otp-mtab" onclick="switchOTPMethod('email',this)">📧 Email</button>
+          </div>
+        </div>
+        <div class="otp-display-card" id="otp-display-card">
+          <div class="otp-display-label" id="otp-display-label">Your Mobile OTP</div>
+          <div class="otp-display-code" id="otp-display-code">1 2 3 4 5 6</div>
+          <div class="otp-display-note" id="otp-display-note">📱 Expires in <b id="otp-exp-seconds">30</b>s</div>
+        </div>
+        <div class="otp-sent-info" id="otp-sent-info"><span style="font-size:1.2rem">📱</span><span id="otp-sent-text">OTP sent to mobile</span></div>
+        <div class="scan-container"><div class="scan-bar" id="otp-progress-bar" style="width:100%"></div></div>
+        <div style="text-align:center;font-size:.78rem;color:var(--muted);margin:10px 0 4px;">Enter the 6-digit OTP shown above ↑</div>
+        <div class="otp-boxes">
+          <input class="otp-box" maxlength="1" type="tel" id="otp0" oninput="otpInput(0,this)" onkeydown="otpKey(0,event)"/>
+          <input class="otp-box" maxlength="1" type="tel" id="otp1" oninput="otpInput(1,this)" onkeydown="otpKey(1,event)"/>
+          <input class="otp-box" maxlength="1" type="tel" id="otp2" oninput="otpInput(2,this)" onkeydown="otpKey(2,event)"/>
+          <input class="otp-box" maxlength="1" type="tel" id="otp3" oninput="otpInput(3,this)" onkeydown="otpKey(3,event)"/>
+          <input class="otp-box" maxlength="1" type="tel" id="otp4" oninput="otpInput(4,this)" onkeydown="otpKey(4,event)"/>
+          <input class="otp-box" maxlength="1" type="tel" id="otp5" oninput="otpInput(5,this)" onkeydown="otpKey(5,event)"/>
+        </div>
+        <div class="otp-timer"><span>Expires in <b id="otp-countdown">30</b>s</span> &nbsp;·&nbsp; <button class="resend-btn" id="resend-btn" disabled onclick="resendOTP()">Resend</button></div>
+        <button class="btn-primary" onclick="verifyOTP()">Verify & Sign In ✅</button>
+        <button class="btn-ghost-g" onclick="goBack()">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: AUTHZ -->
+  <div class="auth-stage" id="stage-authz">
+    <div class="authz-container">
+      <div class="authz-header">
+        <div class="sec-label">🛡️ Security Model</div>
+        <h2 class="neon">Authentication vs Authorization</h2>
+        <p>How Coffee Paradise secures your account</p>
+      </div>
+      <div class="authz-vs-badge">
+        <div class="avb-col"><div class="avb-title">Authentication (AuthN)</div><div class="avb-val avb-authn">🆔 Who Are You?</div></div>
+        <div class="avb-divider"></div><div style="padding:0 14px;font-family:var(--font-s);font-size:1.2rem;color:var(--muted)">VS</div><div class="avb-divider"></div>
+        <div class="avb-col"><div class="avb-title">Authorization (AuthZ)</div><div class="avb-val avb-authz">🔑 What Can You Do?</div></div>
+      </div>
+      <div class="authz-timeline" id="authz-steps">
+        <div class="authz-step" id="az1"><div class="authz-step-icon authn">🔐</div><div class="authz-step-content"><div class="authz-step-title">Credentials Submitted <span class="authz-badge badge-authn">AuthN</span></div><div class="authz-step-desc">Email/mobile + password verified. Authentication — confirming identity.</div><div class="verify-badge">✅ Identity Confirmed</div></div></div>
+        <div class="authz-step" id="az2" style="padding-top:12px"><div class="authz-step-icon authn">📱</div><div class="authz-step-content"><div class="authz-step-title">OTP Multi-Factor Auth <span class="authz-badge badge-authn">AuthN</span></div><div class="authz-step-desc">Unique one-time password verified — second factor authentication.</div><div class="verify-badge">✅ MFA Passed</div></div></div>
+        <div class="authz-step" id="az3" style="padding-top:12px"><div class="authz-step-icon authz">🛡️</div><div class="authz-step-content"><div class="authz-step-title">Role Check <span class="authz-badge badge-authz">AuthZ</span></div><div class="authz-step-desc">Checking what you're allowed to do. Role determines permissions.</div><div class="verify-badge" style="background:#f59e0b20;border-color:#f59e0b50;color:var(--acc2)" id="az3-role">👤 User: Order & Track</div></div></div>
+        <div class="authz-step" id="az4" style="padding-top:12px"><div class="authz-step-icon success">🎉</div><div class="authz-step-content"><div class="authz-step-title">Session Created <span class="authz-badge badge-success">Authorized</span></div><div class="authz-step-desc">Secure JWT session issued. Authenticated & authorized!</div><div class="verify-badge" style="background:#7c3aed20;border-color:#7c3aed40;color:var(--pri3)">🔒 Session Active · 24hr</div></div></div>
+      </div>
+      <button class="continue-btn" id="continue-app-btn" onclick="enterApp()" style="opacity:0;pointer-events:none;transition:.5s;">☕ Enter Coffee Paradise →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== USER APP ========== -->
+<div id="user-app">
+  <nav class="main-nav">
+    <div class="neon-stripe"></div>
+    <div class="nav-inner">
+      <div class="nav-logo neon">☕ Coffee Paradise</div>
+      <ul class="nav-links">
+        <li><a onclick="goSec('home')">Home</a></li>
+        <li><a onclick="goSec('menu-sec')">Menu</a></li>
+        <li><a onclick="goSec('udash-sec')">Dashboard</a></li>
+        <li><a onclick="goSec('track-sec')">Track</a></li>
+        <li><a onclick="goSec('areas-sec')">Areas</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="pts-pill" onclick="togglePtsPopup()">⭐ <span id="user-pts">250</span> pts</button>
+        <button class="cart-btn-nav" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+        <button class="pts-pill" onclick="openSettings()" style="background:#ffffff10;color:var(--pri3);padding:7px 12px">⚙️</button>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Points Popup -->
+  <div class="pts-popup" id="pts-popup">
+    <div class="pts-popup-h">⭐ My <span class="neon">Rewards</span></div>
+    <div class="pts-big neon" id="pts-big-num">250</div>
+    <div style="font-size:.7rem;color:var(--muted);margin-bottom:7px"><span id="pts-next">250</span> pts to free coffee</div>
+    <div class="pts-bar-wrap"><div class="pts-bar-fill" id="pts-bar" style="width:50%"></div></div>
+    <div class="pts-milestone"><span>0</span><span>🎁 500 pts = Free Coffee!</span></div>
+    <div class="pts-history" id="pts-history">
+      <div style="font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;margin-top:12px;">Points History</div>
+      <div class="ph-row"><span class="ph-plus">+5</span><span style="flex:1">Caramel Latte order</span><span style="color:var(--muted);font-size:.63rem">Today</span></div>
+      <div class="ph-row"><span class="ph-plus">+10</span><span style="flex:1">Cold Brew × 2</span><span style="color:var(--muted);font-size:.63rem">Yesterday</span></div>
+      <div class="ph-row"><span class="ph-minus">-50</span><span style="flex:1">Redeemed coupon</span><span style="color:var(--muted);font-size:.63rem">Feb 18</span></div>
+      <div class="ph-row"><span class="ph-plus">+5</span><span style="flex:1">Cappuccino order</span><span style="color:var(--muted);font-size:.63rem">Feb 16</span></div>
+    </div>
+    <button onclick="toast('🎁 3 coupons available!');togglePtsPopup()" style="width:100%;margin-top:12px;padding:10px;border:none;border-radius:11px;font-weight:700;font-size:.8rem;color:#fff;background:var(--neon-grad);background-size:200%;animation:neonFlow 3s linear infinite">View My Coupons 🎟️</button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mob-link" onclick="mobileNav('home')"><span>🏠</span> Home</button>
+    <button class="mob-link" onclick="mobileNav('menu-sec')"><span>☕</span> Menu</button>
+    <button class="mob-link" onclick="mobileNav('udash-sec')"><span>📊</span> My Dashboard</button>
+    <button class="mob-link" onclick="mobileNav('track-sec')"><span>📍</span> Track Order</button>
+    <button class="mob-link" onclick="mobileNav('areas-sec')"><span>🗺️</span> Delivery Areas</button>
+    <div class="mob-divider"></div>
+    <button class="mob-link" onclick="openCart();closeMobileMenu()"><span>🛒</span> Cart (<span id="mob-cart-count">0</span>)</button>
+    <button class="mob-link" onclick="togglePtsPopup();closeMobileMenu()"><span>⭐</span> Points (<span id="mob-pts">250</span>)</button>
+    <button class="mob-link" onclick="openSettings();closeMobileMenu()"><span>⚙️</span> Settings</button>
+    <div class="mob-divider"></div>
+    <button class="mob-link danger" onclick="logout()"><span>🚪</span> Logout</button>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <div class="float-ico" style="top:8%;left:4%;animation-delay:0s">☕</div>
+    <div class="float-ico" style="top:16%;right:4%;animation-delay:-2s;font-size:3rem">🫘</div>
+    <div class="float-ico" style="bottom:14%;left:7%;animation-delay:-1s;font-size:2.5rem">☕</div>
+    <div class="float-ico" style="bottom:20%;right:10%;animation-delay:-3s;font-size:2rem">🌟</div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">🌿 <b style="color:var(--pri3)">Hyderabad's #1</b> Premium Coffee Experience</div>
+      <h1 class="hero-h1"><span style="color:var(--text);display:block">Premium Coffee</span><span class="neon" style="display:block;font-style:italic">Delivered Fresh</span></h1>
+      <p class="hero-sub">150+ handcrafted coffees. Delivered hot in under 30 minutes. Live GPS tracking. WhatsApp orders. Secure OTP auth.</p>
+      <div class="hero-btns">
+        <button class="btn-grad" onclick="goSec('menu-sec')">Order Now ☕</button>
+        <button class="btn-outline" onclick="goSec('track-sec')">📍 Track Order</button>
+        <a href="https://wa.me/919550700410?text=Hi!%20I%20want%20to%20order%20coffee%20🙏" target="_blank" class="btn-outline">💬 WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n neon">150+</div><div class="hstat-l">Menu Items</div></div>
+        <div><div class="hstat-n neon">5,432</div><div class="hstat-l">Happy Customers</div></div>
+        <div><div class="hstat-n neon">4.9⭐</div><div class="hstat-l">Avg Rating</div></div>
+        <div><div class="hstat-n neon">25+</div><div class="hstat-l">Hyd Areas</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="neon-div"></div>
+
+  <!-- MENU -->
+  <div id="menu-sec" class="section">
+    <div class="sec-hd">
+      <div class="sec-label">☕ Crafted with Love</div>
+      <h2>Our <span class="neon">Premium Menu</span></h2>
+      <p>150+ items · All prices in ₹ · Click ⭐ to rate your coffee!</p>
+    </div>
+    <div class="search-bar-wrap"><input class="search-bar" id="search-inp" placeholder="🔍 Search coffee, snacks, drinks..." oninput="doSearch(this.value)"/></div>
+    <div class="fbar" id="fbar"></div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <div class="neon-div"></div>
+
+  <!-- USER DASHBOARD -->
+  <div id="udash-sec" class="udash">
+    <div class="udash-inner">
+      <div class="sec-hd">
+        <div class="sec-label">📊 Your Journey</div>
+        <h2>My <span class="neon">Coffee Hub</span></h2>
+        <p>Your personal dashboard</p>
+      </div>
+      <div class="udash-grid">
+        <div class="ustat"><div class="ustat-ico">📦</div><div class="ustat-v">47</div><div class="ustat-l">Total Orders</div></div>
+        <div class="ustat" style="animation-delay:.08s"><div class="ustat-ico">⭐</div><div class="ustat-v" id="udash-pts">250</div><div class="ustat-l">Reward Points</div></div>
+        <div class="ustat" style="animation-delay:.16s"><div class="ustat-ico">💰</div><div class="ustat-v">₹4,720</div><div class="ustat-l">Total Spent</div></div>
+        <div class="ustat" style="animation-delay:.24s"><div class="ustat-ico">☕</div><div class="ustat-v">Latte</div><div class="ustat-l">Fav Drink</div></div>
+      </div>
+      <div class="upanels">
+        <div class="upanel">
+          <div class="upanel-t">🏆 Loyalty <span style="color:var(--acc2)">Rewards</span></div>
+          <div style="font-size:.76rem;color:var(--muted)"><span id="pts-current">250</span> / 500 pts to free coffee</div>
+          <div class="lbar-track"><div class="lbar-fill" id="dash-pts-bar" style="width:50%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted)"><span>0 pts</span><span>🎁 500 = Free Coffee!</span></div>
+          <div style="margin-top:12px;padding:10px;background:var(--card);border-radius:10px;font-size:.7rem;color:var(--muted);border:1px dashed var(--border)">🌟 5 pts per ₹100 spent · Redeem for free drinks!</div>
+          <button class="rb-btn" style="margin-top:12px;width:100%" onclick="toast('🎁 3 coupons available!')">View My Coupons 🎟️</button>
+        </div>
+        <div class="upanel">
+          <div class="upanel-t">🕐 Past <span style="color:var(--acc2)">Orders</span></div>
+          <div class="past-row"><span style="font-size:1.4rem">🥛</span><div style="flex:1;min-width:0"><div class="past-nm">Caramel Latte</div><div class="past-date">Today, 2:30 PM</div></div><span class="past-pr">₹189</span><button class="reorder-btn" onclick="addById(7)">Reorder</button></div>
+          <div class="past-row"><span style="font-size:1.4rem">❄️</span><div style="flex:1;min-width:0"><div class="past-nm">Cold Brew × 2</div><div class="past-date">Yesterday</div></div><span class="past-pr">₹398</span><button class="reorder-btn" onclick="addById(41)">Reorder</button></div>
+          <div class="past-row"><span style="font-size:1.4rem">🍵</span><div style="flex:1;min-width:0"><div class="past-nm">Cappuccino</div><div class="past-date">Feb 16</div></div><span class="past-pr">₹149</span><button class="reorder-btn" onclick="addById(4)">Reorder</button></div>
+          <div class="past-row"><span style="font-size:1.4rem">🌀</span><div style="flex:1;min-width:0"><div class="past-nm">Dalgona Coffee</div><div class="past-date">Feb 14</div></div><span class="past-pr">₹209</span><button class="reorder-btn" onclick="addById(46)">Reorder</button></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(14px,3vw,18px)">
+        <button class="rb-btn" onclick="goSec('track-sec')">📍 Track My Order</button>
+        <button class="rb-btn" onclick="goSec('menu-sec')">☕ Order Now</button>
+        <button class="rb-btn" onclick="openSettings()" style="background:#ffffff10;color:var(--pri3)">⚙️ Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="neon-div"></div>
+
+  <!-- TRACKING -->
+  <div id="track-sec" class="track-section">
+    <div class="track-inner">
+      <div class="sec-hd">
+        <div class="sec-label">🛰️ Live GPS</div>
+        <h2>🚚 Live <span class="neon">Order Tracking</span></h2>
+        <p>Real-time tracking across Hyderabad</p>
+      </div>
+      <div class="obar">
+        <div><div class="obar-id">Order #HYD-98234</div><div style="font-size:.7rem;color:var(--muted);margin-top:3px">Today, 2:30 PM · Madhapur</div></div>
+        <div style="text-align:center"><div style="font-size:.66rem;color:var(--muted)">Status</div><div style="color:var(--acc2);font-weight:700;font-size:.84rem">Out for Delivery 🚴</div></div>
+        <div class="eta-chip">⏱ 12 mins</div>
+      </div>
+      <div class="steps-row">
+        <div class="step done"><div class="step-c">✓</div><div class="step-l">Placed</div></div>
+        <div class="step done"><div class="step-c">✓</div><div class="step-l">Confirmed</div></div>
+        <div class="step done"><div class="step-c">✓</div><div class="step-l">Preparing</div></div>
+        <div class="step active"><div class="step-c">🚴</div><div class="step-l">On Way</div></div>
+        <div class="step"><div class="step-c">🏠</div><div class="step-l">Delivered</div></div>
+      </div>
+      <div id="dmap"></div>
+      <div class="db-card">
+        <div class="db-ava">🧑‍🍳</div>
+        <div style="flex:1;min-width:0">
+          <div class="db-nm">Ravi Kumar</div>
+          <div class="db-meta">🏍 TS09 EX 4321 · 2.3 km away</div>
+          <div class="db-rat">⭐⭐⭐⭐⭐ 4.8 · 1,230 deliveries</div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap"><a href="tel:+919550700410" class="link-a call-a">📞 Call</a><a href="https://wa.me/919550700410" target="_blank" class="link-a wa-a">💬 WA</a></div>
+      </div>
+      <div style="background:var(--card);border-radius:16px;padding:clamp(14px,3vw,18px);display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--border)">
+        <div style="font-size:1.8rem">🎧</div>
+        <div style="flex:1;min-width:110px"><div style="font-weight:700;font-size:.88rem">Support · Kati Vivek</div><div style="font-size:.68rem;color:var(--muted)">kativivek7902@gmail.com</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="tel:+919550700410" class="link-a call-a">📞 Call</a><a href="https://wa.me/919550700410" target="_blank" class="link-a wa-a">💬 WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="neon-div"></div>
+
+  <!-- AREAS -->
+  <div id="areas-sec" class="areas-section">
+    <div class="areas-inner">
+      <div class="sec-hd">
+        <div class="sec-label">🗺️ 25+ Localities</div>
+        <h2>📍 Delivery Areas <span class="neon">Hyderabad</span></h2>
+        <p>Tap any area to fly to it on the map</p>
+      </div>
+      <div class="area-chips" id="achips"></div>
+      <div id="hmap"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-g">
+      <div>
+        <div class="flogo neon">☕ Coffee Paradise</div>
+        <p class="fp">Premium artisan coffee in Hyderabad. Every cup brewed with passion and precision.</p>
+        <div class="fsoc"><a href="#" class="fsoc-i">📘</a><a href="#" class="fsoc-i">📷</a><a href="https://wa.me/919550700410" target="_blank" class="fsoc-i">💬</a></div>
+      </div>
+      <div>
+        <div class="fh">Quick Links</div>
+        <a class="fa" onclick="goSec('home')">Home</a>
+        <a class="fa" onclick="goSec('menu-sec')">Menu</a>
+        <a class="fa" onclick="goSec('track-sec')">Track Order</a>
+        <a class="fa" onclick="goSec('areas-sec')">Delivery Areas</a>
+        <a class="fa" onclick="openSettings()">⚙️ Settings</a>
+      </div>
+      <div>
+        <div class="fh">Contact Us</div>
+        <div class="fci">👤 Kati Vivek</div>
+        <div class="fci">✉️ kativivek7902@gmail.com</div>
+        <div class="fci">📞 <a href="tel:+919550700410" style="color:var(--muted)">+91 95507 00410</a></div>
+        <a href="https://wa.me/919550700410" target="_blank" class="link-a wa-a" style="margin-top:10px;display:inline-flex">💬 WhatsApp Us</a>
+      </div>
+      <div>
+        <div class="fh">Hours</div>
+        <p class="fp">Mon–Fri: 6AM – 10PM</p>
+        <p class="fp" style="margin-bottom:12px">Sat–Sun: 7AM – 11PM</p>
+        <div class="fh">Payments</div>
+        <p style="font-size:1.1rem;margin-bottom:3px">📱 💳 🏦 💵</p>
+        <p class="fp" style="font-size:.66rem">UPI · Cards · Net Banking · COD</p>
+        <div style="margin-top:14px"><button onclick="logout()" style="padding:9px 16px;border:1px solid #ef444430;background:#ef444410;color:var(--red);border-radius:12px;font-size:.8rem;font-weight:600;cursor:pointer">🚪 Logout</button></div>
+      </div>
+    </div>
+    <div class="fbottom">© 2024 Coffee Paradise · All rights reserved · ❤️ & ☕ · Developed by Kati Vivek</div>
+  </footer>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bnav-item active" onclick="goSec('home');setBnav(this)"><div class="bnav-ico">🏠</div><div class="bnav-lbl">Home</div></button>
+    <button class="bnav-item" onclick="goSec('menu-sec');setBnav(this)"><div class="bnav-ico">☕</div><div class="bnav-lbl">Menu</div></button>
+    <button class="bnav-item" onclick="openCart()"><div class="bnav-ico">🛒</div><div class="bnav-lbl">Cart</div></button>
+    <button class="bnav-item" onclick="openSettings()"><div class="bnav-ico">⚙️</div><div class="bnav-lbl">Settings</div></button>
+    <button class="bnav-item" onclick="logout()"><div class="bnav-ico">🚪</div><div class="bnav-lbl">Logout</div></button>
+  </nav>
+</div>
+
+<!-- ===== USER SETTINGS PANEL ===== -->
+<div class="settings-panel" id="settings-panel">
+  <div class="settings-box">
+    <div class="settings-inner">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div class="settings-title">⚙️ <span class="neon">Settings</span></div>
+        <button onclick="closeSettings()" style="background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer">✕</button>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="settings-section">
+        <div class="settings-section-title">👤 Profile</div>
+        <div class="settings-input-row"><label>Full Name</label><input type="text" id="set-name" value="Coffee Lover" placeholder="Your name"/></div>
+        <div class="settings-input-row"><label>Phone</label><input type="tel" id="set-phone" value="9550700410" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="settings-input-row"><label>Email</label><input type="email" id="set-email" value="user@coffee.com" placeholder="email@example.com"/></div>
+        <div class="settings-input-row"><label>Default Delivery Area</label>
+          <select id="set-area"><option value="">Select area</option></select>
+        </div>
+      </div>
+
+      <!-- PREFERENCES -->
+      <div class="settings-section">
+        <div class="settings-section-title">🎨 Preferences</div>
+        <div class="settings-input-row"><label>Language</label>
+          <select id="set-lang"><option value="en">🇬🇧 English</option><option value="hi">🇮🇳 Hindi</option><option value="te">🏛️ Telugu</option></select>
+        </div>
+        <div class="settings-input-row"><label>Currency</label>
+          <select id="set-currency"><option value="inr">₹ INR</option><option value="usd">$ USD</option></select>
+        </div>
+        <div class="settings-row"><div class="sr-text"><h4>🌙 Dark Mode</h4><p>Toggle light/dark theme</p></div><button class="toggle on" id="tog-dark" onclick="this.classList.toggle('on')"></button></div>
+        <div class="settings-row"><div class="sr-text"><h4>🔔 Order Notifications</h4><p>Get notified on order updates</p></div><button class="toggle on" id="tog-notif" onclick="this.classList.toggle('on')"></button></div>
+        <div class="settings-row"><div class="sr-text"><h4>📍 Location Access</h4><p>Allow location for delivery</p></div><button class="toggle on" id="tog-loc" onclick="this.classList.toggle('on')"></button></div>
+        <div class="settings-row"><div class="sr-text"><h4>💬 WhatsApp Updates</h4><p>Receive order updates on WA</p></div><button class="toggle on" id="tog-wa" onclick="this.classList.toggle('on')"></button></div>
+        <div class="settings-row"><div class="sr-text"><h4>⭐ Loyalty Points Alerts</h4><p>Notify when points earned</p></div><button class="toggle on" id="tog-pts" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="settings-section">
+        <div class="settings-section-title">💳 Payment Preferences</div>
+        <div class="settings-input-row"><label>Default Payment Method</label>
+          <select id="set-pay"><option value="upi">📱 UPI / GPay</option><option value="card">💳 Card</option><option value="cod">💵 COD</option></select>
+        </div>
+        <div class="settings-input-row"><label>Default UPI ID (optional)</label><input type="text" id="set-upi" placeholder="yourname@upi"/></div>
+      </div>
+
+      <!-- PRIVACY -->
+      <div class="settings-section">
+        <div class="settings-section-title">🔒 Privacy & Security</div>
+        <div class="settings-row"><div class="sr-text"><h4>📊 Share Usage Data</h4><p>Help improve our service</p></div><button class="toggle" id="tog-usage" onclick="this.classList.toggle('on')"></button></div>
+        <div class="settings-row"><div class="sr-text"><h4>🎯 Personalized Offers</h4><p>Targeted coffee recommendations</p></div><button class="toggle on" id="tog-pers" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+
+      <button class="settings-save-btn" onclick="saveSettings()">💾 Save Settings</button>
+
+      <!-- DANGER ZONE -->
+      <div class="danger-zone">
+        <h4>⚠️ Danger Zone</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="danger-btn-red" onclick="toast('⚠️ All data cleared!');closeSettings()">🗑️ Clear All Data</button>
+          <button class="danger-btn-red" onclick="logout();closeSettings()">🚪 Logout</button>
+          <button class="danger-btn-red" onclick="toast('❌ Account deletion requested.')">❌ Delete Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN APP ========== -->
+<div id="admin-app">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="neon-stripe"></div>
+      <div class="sb-logo">☕ Admin Panel</div>
+      <button class="sb-item active" onclick="showTab('overview')"><span>📊</span> Overview</button>
+      <button class="sb-item" onclick="showTab('menu-mgmt')"><span>📋</span> Menu Mgmt</button>
+      <button class="sb-item" onclick="showTab('add-item')"><span>➕</span> Add Item</button>
+      <button class="sb-item" onclick="showTab('orders')" style="position:relative"><span>📦</span> Orders <span class="sb-badge">23</span></button>
+      <button class="sb-item" onclick="showTab('riders')"><span>🚴</span> Delivery Boys</button>
+      <button class="sb-item" onclick="showTab('analytics')"><span>📈</span> Analytics</button>
+      <button class="sb-item" onclick="showTab('customers')"><span>👥</span> Customers</button>
+      <button class="sb-item" onclick="showTab('promo')"><span>🎟️</span> Promotions</button>
+      <button class="sb-item" onclick="showTab('admSettings')"><span>⚙️</span> Settings</button>
+      <div class="sb-bot"><button onclick="logout()" style="width:100%;padding:10px 14px;border:1px solid #ef444430;background:#ef444410;color:var(--red);border-radius:12px;font-size:.78rem;font-weight:600;cursor:pointer">🚪 Logout</button></div>
+    </aside>
+    <main class="admin-content">
+      <!-- OVERVIEW -->
+      <div id="atab-overview">
+        <div class="admin-topbar">
+          <h1>Dashboard <span>Overview</span></h1>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="rb-btn" onclick="showTab('add-item')">➕ Add Item</button>
+            <button class="rb-btn" onclick="toast('📊 Report exported!')">📥 Export</button>
+            <div style="position:relative">
+              <button class="rb-btn" onclick="toggleNotif()" style="background:#ffffff10;color:var(--pri3)">🔔 <span class="notif-dot"></span></button>
+              <div class="notif-panel" id="notif-panel">
+                <div style="font-weight:700;font-size:.82rem;margin-bottom:10px">🔔 Notifications</div>
+                <div class="notif-item"><span class="notif-ico">🆕</span> New order #HYD-98241 from Ananya<div class="notif-time">2 mins ago</div></div>
+                <div class="notif-item"><span class="notif-ico">⭐</span> Cold Brew rated 5★ by Rahul<div class="notif-time">8 mins ago</div></div>
+                <div class="notif-item"><span class="notif-ico">🚴</span> Ravi Kumar completed 12 deliveries<div class="notif-time">15 mins ago</div></div>
+                <div class="notif-item"><span class="notif-ico">💰</span> Revenue target 80% reached today<div class="notif-time">1 hr ago</div></div>
+                <div class="notif-item"><span class="notif-ico">❌</span> Item "Popcorn Shrimp" marked OOS<div class="notif-time">2 hrs ago</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="astat-grid">
+          <div class="astat"><div class="astat-ico">📋</div><div class="astat-n" id="adm-cnt">150</div><div class="astat-l">Menu Items</div><div class="astat-trend">↑ +3 today</div></div>
+          <div class="astat" style="animation-delay:.06s"><div class="astat-ico">🛒</div><div class="astat-n">1,247</div><div class="astat-l">Orders Today</div><div class="astat-trend">↑ +12% vs yesterday</div></div>
+          <div class="astat" style="animation-delay:.12s"><div class="astat-ico">💰</div><div class="astat-n">₹2.4L</div><div class="astat-l">Revenue</div><div class="astat-trend">↑ 8% vs last week</div></div>
+          <div class="astat" style="animation-delay:.18s"><div class="astat-ico">🚴</div><div class="astat-n">18</div><div class="astat-l">Active Riders</div><div class="astat-trend">2 on break</div></div>
+          <div class="astat" style="animation-delay:.24s"><div class="astat-ico">😊</div><div class="astat-n">5,432</div><div class="astat-l">Customers</div><div class="astat-trend">↑ 34 new today</div></div>
+          <div class="astat" style="animation-delay:.30s"><div class="astat-ico">⭐</div><div class="astat-n">4.9</div><div class="astat-l">Avg Rating</div><div class="astat-trend">↑ +0.1 this month</div></div>
+        </div>
+        <div class="admin-2col">
+          <div class="apanel"><div class="apanel-title">📦 Live Orders <span class="rb">(Today)</span></div><div id="ov-orders"></div></div>
+          <div class="apanel"><div class="apanel-title">📊 Revenue by <span class="rb">Category</span></div><div id="rev-chart"></div></div>
+          <div class="apanel"><div class="apanel-title">🚴 Active <span class="rb">Riders</span></div><div id="ov-riders"></div></div>
+          <div class="apanel"><div class="apanel-title">🏆 Top <span class="rb">Areas</span></div><div id="area-chart"></div></div>
+        </div>
+      </div>
+      <!-- MENU MGMT -->
+      <div id="atab-menu-mgmt" style="display:none">
+        <div class="admin-topbar">
+          <h1>Menu <span>Management</span></h1>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="adm-search" class="search-bar" placeholder="🔍 Search..." oninput="renderAdmTable()" style="max-width:190px;padding:9px 16px;font-size:.78rem"/>
+            <select id="adm-cat-f" onchange="renderAdmTable()" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-size:.76rem;outline:none;cursor:pointer"><option value="all">All Categories</option></select>
+            <button class="rb-btn" onclick="showTab('add-item')">➕ Add Item</button>
+          </div>
+        </div>
+        <div class="apanel">
+          <div class="apanel-title">All Items <span class="rb" id="item-cnt"></span></div>
+          <div class="table-wrap"><table class="items-table"><thead><tr><th>#</th><th>Item</th><th>Category</th><th>Price</th><th>Rating</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="adm-tbody"></tbody></table></div>
+          <div class="pagination" id="adm-pg" style="margin-top:16px"></div>
+        </div>
+      </div>
+      <!-- ADD ITEM -->
+      <div id="atab-add-item" style="display:none">
+        <div class="admin-topbar"><h1>Add <span>New Item</span></h1></div>
+        <div class="apanel">
+          <div class="apanel-title">Item <span class="rb">Details</span></div>
+          <div class="item-form">
+            <div class="fg"><label>Item Name *</label><input id="ai-name" type="text" placeholder="e.g. Hazelnut Mocha"/></div>
+            <div class="fg"><label>Category *</label><select id="ai-cat"><option value="espresso">☕ Espresso</option><option value="latte">🥛 Latte</option><option value="iced">❄️ Iced</option><option value="specialty">✨ Specialty</option><option value="tea">🍵 Tea</option><option value="cold">🧃 Cold Drinks</option><option value="snacks">🍪 Snacks</option><option value="desserts">🍰 Desserts</option><option value="shakes">🥤 Shakes</option><option value="seasonal">🌸 Seasonal</option></select></div>
+            <div class="fg"><label>Price (₹) *</label><input id="ai-price" type="number" placeholder="149" min="1"/></div>
+            <div class="fg"><label>Original Price</label><input id="ai-orig" type="number" placeholder="199"/></div>
+            <div class="fg"><label>Emoji *</label><input id="ai-emoji" type="text" placeholder="☕" maxlength="4"/></div>
+            <div class="fg"><label>Badge</label><input id="ai-badge" type="text" placeholder="New / Hot / Sale"/></div>
+            <div class="fg span2"><label>Description *</label><textarea id="ai-desc" placeholder="Short description..."></textarea></div>
+            <div class="fg"><label>Stock Status</label><select id="ai-stock"><option value="1">✅ In Stock</option><option value="0">❌ Out of Stock</option></select></div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button class="rb-btn" onclick="addItem()">✅ Add Item</button>
+            <button style="padding:10px 16px;border:1.5px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);font-size:.83rem" onclick="clearForm()">🗑️ Clear</button>
+          </div>
+        </div>
+        <div class="apanel"><div class="apanel-title">Recently Added <span class="rb">Items</span></div><div id="recent-added"></div></div>
+      </div>
+      <!-- ORDERS -->
+      <div id="atab-orders" style="display:none">
+        <div class="admin-topbar"><h1>Order <span>Management</span></h1><div style="display:flex;gap:8px"><button class="rb-btn" onclick="toast('📥 Exported!')">Export All</button><button class="rb-btn" style="background:#10b98120;color:var(--grn)" onclick="toast('🔄 Orders refreshed!')">🔄 Refresh</button></div></div>
+        <div class="astat-grid" style="margin-bottom:18px">
+          <div class="astat"><div class="astat-ico">🆕</div><div class="astat-n">23</div><div class="astat-l">New</div></div>
+          <div class="astat"><div class="astat-ico">👨‍🍳</div><div class="astat-n">45</div><div class="astat-l">Preparing</div></div>
+          <div class="astat"><div class="astat-ico">🚴</div><div class="astat-n">38</div><div class="astat-l">On the Way</div></div>
+          <div class="astat"><div class="astat-ico">✅</div><div class="astat-n">1,141</div><div class="astat-l">Delivered</div></div>
+        </div>
+        <div class="apanel"><div class="apanel-title">All Orders <span class="rb">Today</span></div><div id="orders-list"></div></div>
+      </div>
+      <!-- RIDERS -->
+      <div id="atab-riders" style="display:none">
+        <div class="admin-topbar"><h1>Delivery <span>Boys</span></h1><button class="rb-btn" onclick="toast('➕ Rider added!')">+ Add Rider</button></div>
+        <div class="astat-grid" style="margin-bottom:18px">
+          <div class="astat"><div class="astat-ico">🟢</div><div class="astat-n">18</div><div class="astat-l">Online</div></div>
+          <div class="astat"><div class="astat-ico">🟡</div><div class="astat-n">2</div><div class="astat-l">On Break</div></div>
+          <div class="astat"><div class="astat-ico">🚴</div><div class="astat-n">106</div><div class="astat-l">Deliveries Today</div></div>
+          <div class="astat"><div class="astat-ico">⭐</div><div class="astat-n">4.8</div><div class="astat-l">Avg Rating</div></div>
+        </div>
+        <div class="apanel"><div class="apanel-title">All Riders <span class="rb">(18 Active)</span></div><div id="riders-list"></div></div>
+      </div>
+      <!-- ANALYTICS -->
+      <div id="atab-analytics" style="display:none">
+        <div class="admin-topbar"><h1>Analytics <span>& Reports</span></h1><button class="rb-btn" onclick="toast('📊 Full report exported!')">Export Report</button></div>
+        <div class="admin-2col">
+          <div class="apanel"><div class="apanel-title">📊 Sales by <span class="rb">Day</span></div><div id="daily-chart"></div></div>
+          <div class="apanel"><div class="apanel-title">🏆 Popular <span class="rb">Items</span></div><div id="popular-chart"></div></div>
+          <div class="apanel"><div class="apanel-title">📍 Top <span class="rb">Areas</span></div><div id="area-chart2"></div></div>
+          <div class="apanel"><div class="apanel-title">💳 Payment <span class="rb">Methods</span></div><div id="pay-chart"></div></div>
+        </div>
+      </div>
+      <!-- CUSTOMERS -->
+      <div id="atab-customers" style="display:none">
+        <div class="admin-topbar"><h1>Customer <span>Management</span></h1><button class="rb-btn" onclick="toast('📥 Customer list exported!')">Export</button></div>
+        <div class="astat-grid" style="margin-bottom:18px">
+          <div class="astat"><div class="astat-ico">👥</div><div class="astat-n">5,432</div><div class="astat-l">Total Customers</div></div>
+          <div class="astat"><div class="astat-ico">🆕</div><div class="astat-n">34</div><div class="astat-l">New Today</div></div>
+          <div class="astat"><div class="astat-ico">💎</div><div class="astat-n">312</div><div class="astat-l">Premium Members</div></div>
+          <div class="astat"><div class="astat-ico">🔄</div><div class="astat-n">78%</div><div class="astat-l">Retention Rate</div></div>
+        </div>
+        <div class="apanel"><div class="apanel-title">Top <span class="rb">Customers</span></div><div id="customers-list"></div></div>
+      </div>
+      <!-- PROMOTIONS -->
+      <div id="atab-promo" style="display:none">
+        <div class="admin-topbar"><h1>Promotions <span>& Coupons</span></h1><button class="rb-btn" onclick="toast('🎟️ Coupon created!')">+ Create Coupon</button></div>
+        <div class="admin-2col">
+          <div class="apanel">
+            <div class="apanel-title">Active <span class="rb">Coupons</span></div>
+            <div id="promo-list"></div>
+          </div>
+          <div class="apanel">
+            <div class="apanel-title">Create <span class="rb">Promotion</span></div>
+            <div class="item-form">
+              <div class="fg"><label>Coupon Code</label><input type="text" placeholder="COFFEE20" id="promo-code"/></div>
+              <div class="fg"><label>Discount %</label><input type="number" placeholder="20" id="promo-disc"/></div>
+              <div class="fg"><label>Min Order (₹)</label><input type="number" placeholder="200" id="promo-min"/></div>
+              <div class="fg"><label>Expiry Date</label><input type="date" id="promo-exp"/></div>
+              <div class="fg span2"><label>Description</label><input type="text" placeholder="20% off on all orders above ₹200" id="promo-desc"/></div>
+            </div>
+            <button class="rb-btn" style="margin-top:14px" onclick="createPromo()">✅ Create Promo</button>
+          </div>
+        </div>
+      </div>
+      <!-- ADMIN SETTINGS -->
+      <div id="atab-admSettings" style="display:none">
+        <div class="admin-topbar"><h1>Store <span>Settings</span></h1></div>
+        <div class="admin-2col">
+          <div class="apanel">
+            <div class="apanel-title">General <span class="rb">Settings</span></div>
+            <div class="item-form">
+              <div class="fg"><label>Store Name</label><input value="Coffee Paradise" type="text"/></div>
+              <div class="fg"><label>Phone</label><input value="+91 95507 00410" type="text"/></div>
+              <div class="fg"><label>Delivery Charge (₹)</label><input value="40" type="number"/></div>
+              <div class="fg"><label>GST %</label><input value="5" type="number"/></div>
+              <div class="fg"><label>Min Order (₹)</label><input value="99" type="number"/></div>
+              <div class="fg"><label>Max Delivery Radius (km)</label><input value="15" type="number"/></div>
+            </div>
+            <button class="rb-btn" style="margin-top:16px" onclick="toast('✅ Settings saved!')">Save Settings</button>
+          </div>
+          <div class="apanel">
+            <div class="apanel-title">Feature <span class="rb">Toggles</span></div>
+            <div class="settings-row"><div class="sr-text"><h4>Online Ordering</h4><p>Allow online order placement</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            <div class="settings-row"><div class="sr-text"><h4>WhatsApp Orders</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            <div class="settings-row"><div class="sr-text"><h4>Cash on Delivery</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            <div class="settings-row"><div class="sr-text"><h4>Live Tracking</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            <div class="settings-row"><div class="sr-text"><h4>Loyalty Points</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            <div class="settings-row"><div class="sr-text"><h4>Promo Codes</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            <div class="settings-row"><div class="sr-text"><h4>Reviews & Ratings</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="edit-modal" id="edit-modal">
+  <div class="modal-box" style="max-width:490px">
+    <div class="modal-inner">
+      <div class="modal-title">✏️ Edit Menu Item</div>
+      <input type="hidden" id="edit-id"/>
+      <div class="item-form">
+        <div class="fg"><label>Name</label><input id="edit-name" type="text"/></div>
+        <div class="fg"><label>Category</label><select id="edit-cat"><option value="espresso">☕ Espresso</option><option value="latte">🥛 Latte</option><option value="iced">❄️ Iced</option><option value="specialty">✨ Specialty</option><option value="tea">🍵 Tea</option><option value="cold">🧃 Cold Drinks</option><option value="snacks">🍪 Snacks</option><option value="desserts">🍰 Desserts</option><option value="shakes">🥤 Shakes</option><option value="seasonal">🌸 Seasonal</option></select></div>
+        <div class="fg"><label>Price (₹)</label><input id="edit-price" type="number"/></div>
+        <div class="fg"><label>Emoji</label><input id="edit-emoji" type="text" maxlength="4"/></div>
+        <div class="fg"><label>Badge</label><input id="edit-badge" type="text"/></div>
+        <div class="fg span2"><label>Description</label><textarea id="edit-desc"></textarea></div>
+        <div class="fg"><label>Stock</label><select id="edit-stock"><option value="1">✅ In Stock</option><option value="0">❌ Out of Stock</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="rb-btn" onclick="saveEdit()">💾 Save</button>
+        <button class="cancel-modal-btn" style="width:auto;padding:10px 16px" onclick="closeEditModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RATING MODAL -->
+<div class="rating-modal" id="rating-modal">
+  <div class="rating-box">
+    <div style="font-size:2rem;margin-bottom:6px" id="rating-emoji">☕</div>
+    <div class="rating-title">Rate this Coffee</div>
+    <div class="rating-item-name" id="rating-item-name">Item Name</div>
+    <div class="rating-stars" id="rating-stars">
+      <span class="rstar" onclick="setRating(1)">⭐</span>
+      <span class="rstar" onclick="setRating(2)">⭐</span>
+      <span class="rstar" onclick="setRating(3)">⭐</span>
+      <span class="rstar" onclick="setRating(4)">⭐</span>
+      <span class="rstar" onclick="setRating(5)">⭐</span>
+    </div>
+    <div class="rating-msg" id="rating-msg">Tap a star to rate</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="submit-rating-btn" onclick="submitRating()">Submit ⭐</button>
+      <button onclick="closeRatingModal()" style="padding:12px 18px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--muted);font-size:.84rem">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-hd"><h3>🛒 Your Cart</h3><button class="close-x" onclick="closeCartDrawer()">✕</button></div>
+  <div class="cart-body" id="cart-body"><p style="text-align:center;color:var(--muted);padding:30px 0">Your cart is empty ☕</p></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="tot-r"><span>Subtotal</span><span id="ct-sub">₹0</span></div>
+    <div class="tot-r"><span>Delivery</span><span>₹40</span></div>
+    <div class="tot-r"><span>GST (5%)</span><span id="ct-gst">₹0</span></div>
+    <div class="tot-r grand"><span>Total</span><span id="ct-tot">₹40</span></div>
+    <button class="pay-cart-btn" onclick="openPayModal()">Proceed to Payment 💳</button>
+    <button class="wa-cart-btn" onclick="waOrder()">💬 Order via WhatsApp</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-wrap" id="pay-modal">
+  <div class="modal-box">
+    <div class="modal-inner">
+      <div class="modal-title">💳 Secure Payment</div>
+      <div class="pay-opts">
+        <div class="popt sel" onclick="selPay(this,'upi')"><div class="popt-ico">📱</div><div class="popt-nm">UPI / GPay</div></div>
+        <div class="popt" onclick="selPay(this,'card')"><div class="popt-ico">💳</div><div class="popt-nm">Card</div></div>
+        <div class="popt" onclick="selPay(this,'nb')"><div class="popt-ico">🏦</div><div class="popt-nm">Net Banking</div></div>
+        <div class="popt" onclick="selPay(this,'cod')"><div class="popt-ico">💵</div><div class="popt-nm">COD</div></div>
+      </div>
+      <div id="upi-wrap"><div class="form-g2"><label>UPI ID</label><input id="upi-id" type="text" placeholder="yourname@upi"/></div></div>
+      <div id="card-wrap" style="display:none">
+        <div class="form-g2"><label>Card Number</label><input id="card-num" type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"/></div>
+        <div class="form-row-2"><div class="form-g2"><label>Expiry</label><input id="card-exp" type="text" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"/></div><div class="form-g2"><label>CVV</label><input id="card-cvv" type="password" placeholder="•••" maxlength="3"/></div></div>
+        <div class="form-g2"><label>Name on Card</label><input id="card-nm" type="text" placeholder="Your Name"/></div>
+      </div>
+      <div class="form-g2"><label>Full Name *</label><input id="pay-name" type="text" placeholder="Your Full Name"/></div>
+      <div class="form-g2"><label>Phone *</label><input id="pay-phone" type="tel" placeholder="+91 XXXXX XXXXX" maxlength="13" oninput="fmtPhone(this)"/></div>
+      <div class="form-g2"><label>Delivery Address *</label><input id="pay-addr" type="text" placeholder="Flat, Street, Landmark"/></div>
+      <div class="form-g2"><label>Delivery Area *</label><select id="pay-area"><option value="">Select Hyderabad Area</option></select></div>
+      <div class="pay-summary">
+        <div class="pay-sum-r"><span>Subtotal</span><span id="ps-sub">₹0</span></div>
+        <div class="pay-sum-r"><span>Delivery</span><span>₹40</span></div>
+        <div class="pay-sum-r"><span>GST (5%)</span><span id="ps-gst">₹0</span></div>
+        <div class="pay-sum-r grand"><span>Total</span><span id="ps-tot">₹40</span></div>
+      </div>
+      <button class="confirm-btn" onclick="confirmPay()">Pay <span id="pay-total-btn">₹40</span> 🔒</button>
+      <button class="cancel-modal-btn" onclick="document.getElementById('pay-modal').classList.remove('open')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-wrap" id="suc-modal">
+  <div class="success-box">
+    <span class="suc-ico">✅</span>
+    <h2 class="suc-h2 neon">Order Placed!</h2>
+    <p class="suc-p">Your coffee is being prepared with love. Track it live on the map!</p>
+    <div class="suc-order-card">
+      <div class="suc-order-id" id="suc-oid">Order #HYD-00000</div>
+      <div style="color:var(--muted);margin-top:5px;font-size:.74rem" id="suc-details">Loading...</div>
+    </div>
+    <div class="suc-btns">
+      <button class="btn-grad" onclick="document.getElementById('suc-modal').classList.remove('open');goSec('track-sec')">📍 Track Order</button>
+      <a id="suc-wa" href="#" target="_blank" class="btn-outline" style="padding:12px 18px;font-size:.84rem">💬 WA Confirm</a>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="chat-float" id="chat-float" style="display:none">
+  <div class="cbox" id="cbox">
+    <div class="chdr">☕ Coffee Paradise Support</div>
+    <div class="cbody" id="cmsgs">
+      <div class="cmsg">Hi! I'm your Coffee Paradise assistant ☕</div>
+      <div class="cmsg">Ask about menu, areas, tracking, or WhatsApp orders!</div>
+    </div>
+    <div class="cinp-row"><input class="cinp" id="cinp" placeholder="Type here..." onkeydown="if(event.key==='Enter')sendChat()"/><button class="csend" onclick="sendChat()">→</button></div>
+  </div>
+  <button class="ctoggle" onclick="toggleChat()">💬</button>
+</div>
+<a href="https://wa.me/919550700410?text=Hi!%20Coffee%20Paradise%20Order%20🙏" target="_blank" class="wa-float" id="wa-float" style="display:none">💬</a>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const catMeta={espresso:{l:'Espresso',i:'☕'},latte:{l:'Latte',i:'🥛'},iced:{l:'Iced',i:'❄️'},specialty:{l:'Specialty',i:'✨'},tea:{l:'Tea',i:'🍵'},cold:{l:'Cold Drinks',i:'🧃'},snacks:{l:'Snacks',i:'🍪'},desserts:{l:'Desserts',i:'🍰'},shakes:{l:'Shakes',i:'🥤'},seasonal:{l:'Seasonal',i:'🌸'}};
+const itemRatings={};
+function initRatings(){const pre={1:{c:142,t:639},2:{c:89,t:400},3:{c:56,t:246},4:{c:321,t:1524},5:{c:78,t:362},6:{c:95,t:437},7:{c:289,t:1387},8:{c:67,t:313},9:{c:54,t:248},10:{c:201,t:965},11:{c:88,t:413},12:{c:43,t:199},13:{c:112,t:526},14:{c:76,t:354},15:{c:34,t:158},16:{c:298,t:1421},17:{c:187,t:888},18:{c:256,t:1222},19:{c:143,t:678},20:{c:112,t:530},21:{c:234,t:1112},22:{c:156,t:741},23:{c:98,t:463},24:{c:134,t:633},25:{c:178,t:845},26:{c:112,t:531},27:{c:289,t:1378},28:{c:167,t:792},29:{c:201,t:957},30:{c:143,t:680},31:{c:445,t:2132},32:{c:234,t:1113},33:{c:312,t:1488},34:{c:389,t:1856},35:{c:267,t:1273},36:{c:198,t:945},37:{c:156,t:741},38:{c:189,t:898},39:{c:167,t:795},40:{c:145,t:689},41:{c:334,t:1592},42:{c:189,t:897},43:{c:112,t:531},44:{c:145,t:689},45:{c:198,t:943},46:{c:456,t:2179},47:{c:312,t:1488},48:{c:234,t:1114},49:{c:189,t:898},50:{c:201,t:959}};
+Object.entries(pre).forEach(([id,r])=>itemRatings[id]={count:r.c,total:r.t});}
+function getAvgRating(id){const r=itemRatings[id];return r&&r.count>0?r.total/r.count:0;}
+function renderStars(r){let s='';for(let i=1;i<=5;i++){s+=i<=Math.floor(r)?'⭐':(i-r<1&&i-r>0?'✨':'☆');}return s;}
+
+let menuItems=[
+  {id:1,name:'Single Espresso',e:'☕',d:'Bold single shot, rich crema',p:79,c:'espresso',b:'Classic',s:1},
+  {id:2,name:'Double Espresso',e:'🔥',d:'Double intensity, double joy',p:119,c:'espresso',b:'Hot',s:1},
+  {id:3,name:'Ristretto',e:'⚡',d:'Ultra-concentrated, tiny & powerful',p:99,c:'espresso',s:1},
+  {id:4,name:'Cappuccino',e:'🍵',d:'Espresso + velvety microfoam',p:149,c:'espresso',b:'Popular',s:1},
+  {id:5,name:'Flat White',e:'🫧',d:'Stronger than latte, silkier',p:159,c:'espresso',s:1},
+  {id:6,name:'Americano',e:'🫖',d:'Espresso diluted with hot water',p:99,c:'espresso',s:1},
+  {id:7,name:'Caramel Macchiato',e:'🍮',d:'Layered caramel espresso',p:189,c:'espresso',b:'Insta',s:1},
+  {id:8,name:'Macchiato',e:'🎯',d:'Espresso marked with foam',p:139,c:'espresso',s:1},
+  {id:9,name:'Cortado',e:'🍶',d:'Equal parts espresso & milk',p:149,c:'espresso',s:1},
+  {id:10,name:'Affogato',e:'🍨',d:'Espresso over vanilla ice cream',p:199,c:'espresso',b:'Special',s:1},
+  {id:11,name:'Espresso Tonic',e:'🫶',d:'Espresso + tonic, refreshing',p:179,c:'espresso',s:1},
+  {id:12,name:'Lungo',e:'📏',d:'Long pull, less intense',p:109,c:'espresso',s:1},
+  {id:13,name:'Red Eye',e:'👁️',d:'Drip coffee + espresso shot',p:149,c:'espresso',b:'Boost',s:1},
+  {id:14,name:'Doppio',e:'⚡',d:'Double espresso, double life',p:129,c:'espresso',s:1},
+  {id:15,name:'Piccolo Latte',e:'🌱',d:'Mini latte for connoisseur',p:119,c:'espresso',s:1},
+  {id:16,name:'Café Latte',e:'🥛',d:'Classic espresso with steamed milk',p:159,c:'latte',b:'Classic',s:1},
+  {id:17,name:'Vanilla Latte',e:'🌼',d:'Sweet vanilla meets espresso',p:179,c:'latte',s:1},
+  {id:18,name:'Caramel Latte',e:'🍯',d:'Rich caramel drizzle + espresso',p:189,c:'latte',b:'Popular',s:1},
+  {id:19,name:'Hazelnut Latte',e:'🌰',d:'Nutty, creamy perfection',p:189,c:'latte',s:1},
+  {id:20,name:'Cinnamon Latte',e:'🌶️',d:'Warm spice meets espresso',p:179,c:'latte',s:1},
+  {id:21,name:'Brown Sugar Latte',e:'🟤',d:'Trendy brown sugar oat latte',p:199,c:'latte',b:'Trend',s:1},
+  {id:22,name:'Lavender Latte',e:'💜',d:'Floral, calming lavender',p:199,c:'latte',b:'New',s:1},
+  {id:23,name:'Rose Latte',e:'🌹',d:'Delicate rose water espresso',p:199,c:'latte',s:1},
+  {id:24,name:'Coconut Latte',e:'🥥',d:'Tropical coconut milk latte',p:189,c:'latte',s:1},
+  {id:25,name:'Oat Milk Latte',e:'🌾',d:'Creamy oat milk, plant-based',p:189,c:'latte',s:1},
+  {id:26,name:'Honey Latte',e:'🍯',d:'Raw honey and espresso harmony',p:189,c:'latte',s:1},
+  {id:27,name:'Matcha Latte',e:'🍵',d:'Japanese matcha + steamed milk',p:209,c:'latte',b:'Healthy',s:1},
+  {id:28,name:'Chai Latte',e:'🫗',d:'Spiced chai with frothy milk',p:169,c:'latte',s:1},
+  {id:29,name:'Pistachio Latte',e:'🟢',d:'Rich pistachio cream espresso',p:219,c:'latte',b:'New',s:1},
+  {id:30,name:'Pumpkin Spice Latte',e:'🎃',d:'Seasonal pumpkin spice blend',p:219,c:'latte',b:'Seasonal',s:1},
+  {id:31,name:'Cold Brew',e:'❄️',d:'18-hr slow-steeped, super smooth',p:199,c:'iced',b:'Best',s:1},
+  {id:32,name:'Iced Americano',e:'🧊',d:'Espresso over ice, clean taste',p:129,c:'iced',s:1},
+  {id:33,name:'Iced Latte',e:'🥤',d:'Espresso + cold milk + ice',p:179,c:'iced',s:1},
+  {id:34,name:'Frappuccino',e:'🧋',d:'Blended iced coffee delight',p:219,c:'iced',b:'Popular',s:1},
+  {id:35,name:'Iced Mocha',e:'🍫',d:'Cold espresso + chocolate sauce',p:209,c:'iced',s:1},
+  {id:36,name:'Nitro Cold Brew',e:'🌊',d:'Nitrogen-infused cold brew',p:239,c:'iced',b:'Premium',s:1},
+  {id:37,name:'Cold Brew Tonic',e:'🫧',d:'Cold brew + tonic, effervescent',p:219,c:'iced',s:1},
+  {id:38,name:'Iced Vanilla Latte',e:'🌼',d:'Sweet vanilla cold latte',p:189,c:'iced',s:1},
+  {id:39,name:'Iced Matcha Latte',e:'🍵',d:'Cold matcha with milk',p:209,c:'iced',s:1},
+  {id:40,name:'Vietnamese Iced Coffee',e:'🇻🇳',d:'Sweetened condensed milk drip',p:179,c:'iced',s:1},
+  {id:41,name:'Iced Brown Sugar Oat',e:'🟤',d:'TikTok famous iced oat latte',p:219,c:'iced',b:'Viral',s:1},
+  {id:42,name:'Coffee Lemonade',e:'🍋',d:'Espresso + lemonade, refreshing',p:199,c:'iced',s:1},
+  {id:43,name:'Shakerato',e:'🍸',d:'Espresso shaken with ice',p:169,c:'iced',s:1},
+  {id:44,name:'Iced Chai Latte',e:'🫗',d:'Spiced chai over ice',p:179,c:'iced',s:1},
+  {id:45,name:'Iced Hazelnut Latte',e:'🌰',d:'Nutty cold espresso drink',p:199,c:'iced',s:1},
+  {id:46,name:'Dalgona Coffee',e:'🌀',d:'Whipped frothy coffee on milk',p:209,c:'specialty',b:'Viral',s:1},
+  {id:47,name:'Mocha',e:'🍫',d:'Espresso + chocolate + milk',p:199,c:'specialty',s:1},
+  {id:48,name:'White Mocha',e:'🤍',d:'White chocolate + espresso',p:209,c:'specialty',s:1},
+  {id:49,name:'Turmeric Latte',e:'🌿',d:'Golden milk, anti-inflammatory',p:179,c:'specialty',b:'Health',s:1},
+  {id:50,name:'Dirty Matcha',e:'🍵',d:'Matcha + espresso shot fusion',p:219,c:'specialty',b:'New',s:1},
+  {id:51,name:'Filter Kaapi',e:'🫙',d:'Traditional South Indian coffee',p:79,c:'specialty',b:'Local',s:1},
+  {id:52,name:'Bulletproof Coffee',e:'🧈',d:'Coffee + butter + MCT oil',p:249,c:'specialty',b:'Keto',s:1},
+  {id:53,name:'Saffron Coffee',e:'🟡',d:'Premium kesar infused coffee',p:299,c:'specialty',b:'Luxury',s:1},
+  {id:54,name:'Charcoal Latte',e:'🖤',d:'Activated charcoal espresso',p:239,c:'specialty',b:'Trend',s:1},
+  {id:55,name:'Butterfly Pea Latte',e:'💙',d:'Color-changing blue pea flower',p:229,c:'specialty',b:'Magic',s:1},
+  {id:56,name:"S'mores Latte",e:'🔥',d:'Toasted marshmallow + chocolate',p:229,c:'specialty',s:1},
+  {id:57,name:'Candyfloss Latte',e:'🩷',d:'Cotton candy melt into latte',p:219,c:'specialty',b:'Fun',s:1},
+  {id:58,name:'Egg Coffee',e:'🥚',d:'Vietnamese egg yolk coffee',p:199,c:'specialty',b:'Rare',s:1},
+  {id:59,name:'Spiced Coffee',e:'🌶️',d:'Cinnamon, cardamom, cloves',p:169,c:'specialty',s:1},
+  {id:60,name:'Beetroot Latte',e:'❤️',d:'Earthy sweet beet + milk',p:199,c:'specialty',s:1},
+  {id:61,name:'Masala Chai',e:'🍵',d:'Traditional spiced Indian chai',p:69,c:'tea',b:'Classic',s:1},
+  {id:62,name:'Ginger Lemon Tea',e:'🍋',d:'Fresh ginger + lemon infusion',p:79,c:'tea',s:1},
+  {id:63,name:'Green Tea',e:'🌿',d:'Premium Japanese green tea',p:89,c:'tea',b:'Health',s:1},
+  {id:64,name:'Earl Grey',e:'🫖',d:'Classic bergamot black tea',p:109,c:'tea',s:1},
+  {id:65,name:'Chamomile Tea',e:'🌼',d:'Calming floral chamomile',p:99,c:'tea',s:1},
+  {id:66,name:'Peppermint Tea',e:'🌱',d:'Refreshing peppermint leaves',p:89,c:'tea',s:1},
+  {id:67,name:'Hibiscus Tea',e:'🌺',d:'Tangy ruby-red hibiscus',p:99,c:'tea',s:1},
+  {id:68,name:'Kashmiri Pink Tea',e:'🩷',d:'Noon chai with milk and nuts',p:149,c:'tea',b:'Special',s:1},
+  {id:69,name:'Boba Milk Tea',e:'🧋',d:'Tapioca pearls + milk tea',p:179,c:'tea',b:'Trend',s:1},
+  {id:70,name:'Tulsi Tea',e:'🌿',d:'Holy basil herbal infusion',p:89,c:'tea',b:'Ayurvedic',s:1},
+  {id:71,name:'Rose Tea',e:'🌹',d:'Dried rose petal infusion',p:109,c:'tea',s:1},
+  {id:72,name:'Darjeeling Tea',e:'🏔️',d:'First flush Darjeeling leaves',p:129,c:'tea',b:'Premium',s:1},
+  {id:73,name:'Oolong Tea',e:'🍃',d:'Semi-oxidized premium oolong',p:119,c:'tea',s:1},
+  {id:74,name:'Lemon Honey Tea',e:'🍯',d:'Soothing lemon honey blend',p:89,c:'tea',s:1},
+  {id:75,name:'Assam Tea',e:'🌄',d:'Robust malty Assam blend',p:99,c:'tea',s:1},
+  {id:76,name:'Mango Smoothie',e:'🥭',d:'Fresh mango + yogurt blend',p:179,c:'cold',b:'Fresh',s:1},
+  {id:77,name:'Berry Blast',e:'🍓',d:'Mixed berry smoothie bowl',p:189,c:'cold',s:1},
+  {id:78,name:'Green Detox',e:'💚',d:'Spinach, cucumber, mint, lemon',p:169,c:'cold',b:'Health',s:1},
+  {id:79,name:'Watermelon Cooler',e:'🍉',d:'Fresh watermelon + mint',p:149,c:'cold',s:1},
+  {id:80,name:'Coconut Water',e:'🥥',d:'Pure fresh coconut water',p:99,c:'cold',s:1},
+  {id:81,name:'Lemonade',e:'🍋',d:'Classic fresh-squeezed lemonade',p:99,c:'cold',s:1},
+  {id:82,name:'Blue Lagoon',e:'💙',d:'Blue curacao mocktail',p:169,c:'cold',s:1},
+  {id:83,name:'Passion Fruit Cooler',e:'🧡',d:'Tropical passion fruit drink',p:179,c:'cold',s:1},
+  {id:84,name:'Sugarcane Juice',e:'🌿',d:'Fresh pressed sugarcane',p:79,c:'cold',b:'Fresh',s:1},
+  {id:85,name:'Aam Panna',e:'🥭',d:'Raw mango cooler',p:89,c:'cold',s:1},
+  {id:86,name:'Butter Croissant',e:'🥐',d:'Flaky, buttery French croissant',p:89,c:'snacks',b:'Fresh',s:1},
+  {id:87,name:'Chocolate Croissant',e:'🍫',d:'Dark chocolate stuffed croissant',p:109,c:'snacks',s:1},
+  {id:88,name:'Chicken Sandwich',e:'🥪',d:'Grilled chicken + veggies',p:179,c:'snacks',s:1},
+  {id:89,name:'Veg Sandwich',e:'🥗',d:'Garden fresh vegetables',p:139,c:'snacks',b:'Veg',s:1},
+  {id:90,name:'Avocado Toast',e:'🥑',d:'Sourdough + avocado + eggs',p:219,c:'snacks',b:'Trending',s:1},
+  {id:91,name:'Bruschetta',e:'🍞',d:'Tomato basil on toasted bread',p:149,c:'snacks',s:1},
+  {id:92,name:'Paneer Wrap',e:'🌯',d:'Spiced paneer in wheat wrap',p:169,c:'snacks',b:'Veg',s:1},
+  {id:93,name:'Samosa (2pcs)',e:'🥟',d:'Crispy potato filled pastry',p:49,c:'snacks',b:'Local',s:1},
+  {id:94,name:'Banana Bread',e:'🍌',d:'Moist homemade banana loaf',p:129,c:'snacks',s:1},
+  {id:95,name:'French Fries',e:'🍟',d:'Crispy golden salted fries',p:119,c:'snacks',s:1},
+  {id:96,name:'Nachos',e:'🌽',d:'Tortilla chips + cheese dip',p:179,c:'snacks',s:1},
+  {id:97,name:'Caesar Salad',e:'🥗',d:'Romaine, parmesan, croutons',p:229,c:'snacks',s:1},
+  {id:98,name:'Club Sandwich',e:'🥙',d:'Triple decker toasted club',p:199,c:'snacks',s:1},
+  {id:99,name:'Granola Bar',e:'🌾',d:'Oats, honey, mixed nuts',p:89,c:'snacks',b:'Health',s:1},
+  {id:100,name:'Popcorn Shrimp',e:'🍤',d:'Crispy battered shrimp bites',p:249,c:'snacks',s:0},
+  {id:101,name:'Tiramisu',e:'🍰',d:'Classic Italian coffee dessert',p:219,c:'desserts',b:'Premium',s:1},
+  {id:102,name:'Cheesecake Slice',e:'🍰',d:'Creamy NY-style cheesecake',p:199,c:'desserts',s:1},
+  {id:103,name:'Chocolate Lava Cake',e:'🍫',d:'Warm chocolate molten center',p:229,c:'desserts',b:'Hot',s:1},
+  {id:104,name:'Brownie',e:'🍪',d:'Fudgy walnut chocolate brownie',p:129,c:'desserts',s:1},
+  {id:105,name:'Cinnamon Roll',e:'🌀',d:'Soft iced cinnamon swirl',p:149,c:'desserts',s:1},
+  {id:106,name:'Macarons (3pcs)',e:'🎨',d:'French almond macarons',p:179,c:'desserts',b:'French',s:1},
+  {id:107,name:'Muffin',e:'🧁',d:'Blueberry or chocolate chip',p:99,c:'desserts',s:1},
+  {id:108,name:'Cookie (2pcs)',e:'🍪',d:'Chunky chocolate chip cookies',p:89,c:'desserts',s:1},
+  {id:109,name:'Waffle',e:'🧇',d:'Belgian waffle + maple syrup',p:199,c:'desserts',s:1},
+  {id:110,name:'Crème Brûlée',e:'🔥',d:'Caramelized custard classic',p:249,c:'desserts',b:'Classic',s:1},
+  {id:111,name:'Gulab Jamun',e:'🟤',d:'Soft milk dumplings in syrup',p:89,c:'desserts',b:'Desi',s:1},
+  {id:112,name:'Ice Cream Scoop',e:'🍦',d:'Premium gelato or ice cream',p:99,c:'desserts',s:1},
+  {id:113,name:'Pancakes',e:'🥞',d:'Fluffy stack + whipped cream',p:189,c:'desserts',s:1},
+  {id:114,name:'Rasgulla (2pcs)',e:'⚪',d:'Soft cottage cheese balls',p:79,c:'desserts',s:1},
+  {id:115,name:'Eclair',e:'🍮',d:'Choux pastry with cream filling',p:149,c:'desserts',s:1},
+  {id:116,name:'Classic Milkshake',e:'🥛',d:'Creamy vanilla milkshake',p:159,c:'shakes',s:1},
+  {id:117,name:'Chocolate Shake',e:'🍫',d:'Rich dark chocolate shake',p:179,c:'shakes',b:'Popular',s:1},
+  {id:118,name:'Strawberry Shake',e:'🍓',d:'Fresh strawberry blended shake',p:179,c:'shakes',s:1},
+  {id:119,name:'Oreo Shake',e:'🖤',d:'Crushed Oreo + vanilla cream',p:199,c:'shakes',b:'Loved',s:1},
+  {id:120,name:'KitKat Shake',e:'🍫',d:'KitKat blended milkshake',p:209,c:'shakes',s:1},
+  {id:121,name:'Nutella Shake',e:'🌰',d:'Nutella hazelnut cream shake',p:219,c:'shakes',b:'Premium',s:1},
+  {id:122,name:'Mango Shake',e:'🥭',d:'Fresh Alphonso mango shake',p:189,c:'shakes',b:'Seasonal',s:1},
+  {id:123,name:'Banana Shake',e:'🍌',d:'Creamy banana protein shake',p:169,c:'shakes',s:1},
+  {id:124,name:'Peanut Butter Shake',e:'🥜',d:'Rich peanut butter blend',p:219,c:'shakes',s:1},
+  {id:125,name:'Coffee Shake',e:'☕',d:'Iced coffee milkshake',p:199,c:'shakes',s:1},
+  {id:126,name:'Mango Cold Brew',e:'🥭',d:'Summer special mango cold brew',p:229,c:'seasonal',b:'Summer',s:1},
+  {id:127,name:'Strawberry Frappuccino',e:'🍓',d:'Seasonal berry frappe',p:239,c:'seasonal',b:'Limited',s:1},
+  {id:128,name:'Mint Mojito Coffee',e:'🌿',d:'Fresh mint + espresso combo',p:219,c:'seasonal',s:1},
+  {id:129,name:'Holiday Spice Latte',e:'🎄',d:'Festive cinnamon clove blend',p:229,c:'seasonal',b:'Festive',s:1},
+  {id:130,name:'Cherry Blossom Latte',e:'🌸',d:'Sakura-inspired spring latte',p:249,c:'seasonal',b:'Spring',s:1},
+  {id:131,name:'Mushroom Coffee',e:'🍄',d:"Lion's mane mushroom blend",p:259,c:'specialty',b:'Wellness',s:1},
+  {id:132,name:'Spirulina Latte',e:'🌊',d:'Blue-green algae superfood latte',p:239,c:'specialty',s:1},
+  {id:133,name:'Madras Coffee',e:'🌅',d:'Strong chicory blend from Chennai',p:89,c:'specialty',s:1},
+  {id:134,name:'Long Black',e:'🖤',d:'Hot water shot over espresso',p:109,c:'espresso',s:1},
+  {id:135,name:'Almond Milk Latte',e:'🌰',d:'Nutty almond milk base',p:189,c:'latte',s:1},
+  {id:136,name:'Soy Latte',e:'🫘',d:'Smooth soy milk espresso',p:179,c:'latte',s:1},
+  {id:137,name:'Toffee Nut Latte',e:'🍬',d:'Toffee nut syrup meets milk',p:199,c:'latte',s:1},
+  {id:138,name:'Thai Iced Coffee',e:'🇹🇭',d:'Spiced Thai-style iced coffee',p:189,c:'iced',s:1},
+  {id:139,name:'Iced Rose Latte',e:'🌹',d:'Cold rose espresso creation',p:209,c:'iced',s:1},
+  {id:140,name:'Iced Lavender Latte',e:'💜',d:'Floral cold latte creation',p:209,c:'iced',s:1},
+  {id:141,name:'Cardamom Latte',e:'🌿',d:'Aromatic cardamom infused latte',p:179,c:'latte',s:1},
+  {id:142,name:'Macadamia Latte',e:'🌟',d:'Exotic macadamia nut latte',p:229,c:'latte',s:1},
+  {id:143,name:'Dead Eye',e:'💀',d:'Drip coffee + triple espresso',p:189,c:'espresso',b:'Extreme',s:1},
+  {id:144,name:'Breve',e:'🥛',d:'Espresso with half-and-half',p:169,c:'espresso',s:1},
+  {id:145,name:'Whipped Coffee',e:'☁️',d:'Instant coffee whipped to cloud',p:179,c:'specialty',s:1},
+  {id:146,name:'Bournvita Coffee',e:'🍪',d:'Malt chocolate meets espresso',p:169,c:'specialty',s:1},
+  {id:147,name:'Kashmiri Kahwa',e:'🏔️',d:'Saffron green tea with almonds',p:149,c:'tea',b:'Premium',s:1},
+  {id:148,name:'Cold Brew Float',e:'🍦',d:'Cold brew + ice cream scoop',p:259,c:'iced',b:'Special',s:1},
+  {id:149,name:'Hazelnut Mocha',e:'🌰',d:'Hazelnut + chocolate + espresso',p:219,c:'specialty',b:'Rich',s:1},
+  {id:150,name:'Cortado Grande',e:'🍶',d:'Large cortado, perfectly balanced',p:159,c:'espresso',s:1},
+];
+
+const hydAreas=[
+  {n:'KPHB Colony',lat:17.4712,lng:78.3998},{n:'Hitech City',lat:17.4435,lng:78.3772},
+  {n:'Gachibowli',lat:17.4401,lng:78.3489},{n:'Madhapur',lat:17.4504,lng:78.3921},
+  {n:'Jubilee Hills',lat:17.4317,lng:78.4065},{n:'Banjara Hills',lat:17.4147,lng:78.4335},
+  {n:'Kondapur',lat:17.4600,lng:78.3641},{n:'Miyapur',lat:17.4965,lng:78.3632},
+  {n:'Kukatpally',lat:17.4849,lng:78.4138},{n:'Ameerpet',lat:17.4374,lng:78.4487},
+  {n:'SR Nagar',lat:17.4467,lng:78.4397},{n:'Begumpet',lat:17.4462,lng:78.4694},
+  {n:'Secunderabad',lat:17.4399,lng:78.4983},{n:'LB Nagar',lat:17.3524,lng:78.5482},
+  {n:'Dilsukhnagar',lat:17.3686,lng:78.5256},{n:'Mehdipatnam',lat:17.3935,lng:78.4396},
+  {n:'Tolichowki',lat:17.4046,lng:78.4121},{n:'Manikonda',lat:17.4059,lng:78.3914},
+  {n:'Nanakramguda',lat:17.4221,lng:78.3632},{n:'Financial District',lat:17.41,lng:78.3502},
+  {n:'Uppal',lat:17.4057,lng:78.5593},{n:'Tarnaka',lat:17.4281,lng:78.5291},
+  {n:'Malkajgiri',lat:17.4592,lng:78.5289},{n:'Alwal',lat:17.5063,lng:78.5012},
+  {n:'Kompally',lat:17.5467,lng:78.4773}
+];
+
+// STATE
+let cart={},pg=1,filter='all',search='',admPg=1,payMethod='upi';
+let currentRole='user',otpTimerInterval=null,otpSeconds=30,otpMethod='mobile';
+let generatedMobileOTP='',generatedEmailOTP='';
+let userPoints=250;
+let currentRatingId=null,currentRating=0;
+
+// PARTICLES
+(()=>{const c=['#7c3aed','#ec4899','#f59e0b','#10b981','#06b6d4','#a855f7','#fbbf24'];const w=document.getElementById('ptcl');for(let i=0;i<25;i++){const p=document.createElement('div');p.style.cssText=`position:fixed;width:3px;height:3px;border-radius:50%;pointer-events:none;z-index:0;left:${Math.random()*100}%;top:${Math.random()*100+10}%;background:${c[i%c.length]};animation:particle ${3+Math.random()*3}s ${Math.random()*5}s infinite ease-out;--dx:${(Math.random()-.5)*50}px;`;w.appendChild(p);}})();
+
+// OTP
+function generateOTP(){return String(Math.floor(100000+Math.random()*900000));}
+function selectRole(r){currentRole=r;document.getElementById('rtab-user').classList.toggle('active',r==='user');document.getElementById('rtab-admin').classList.toggle('active',r==='admin');if(r==='admin'){document.getElementById('lemail').value='admin@coffee.com';document.getElementById('lpass').value='admin123';}else{document.getElementById('lemail').value='user@coffee.com';document.getElementById('lpass').value='user123';}}
+function fillDemo(r){selectRole(r);}
+function togglePass(){const i=document.getElementById('lpass'),e=document.getElementById('pass-eye');i.type=i.type==='password'?'text':'password';e.textContent=i.type==='password'?'👁️':'🙈';}
+function proceedToOTP(){
+  const e=document.getElementById('lemail').value.trim(),p=document.getElementById('lphone').value.trim(),pw=document.getElementById('lpass').value.trim();
+  let ok=false;
+  if(currentRole==='user'&&e==='user@coffee.com'&&pw==='user123')ok=true;
+  if(currentRole==='admin'&&e==='admin@coffee.com'&&pw==='admin123')ok=true;
+  if(!ok){toast('❌ Invalid credentials!');return;}
+  if(p.length<10){toast('❌ Enter valid mobile number');return;}
+  generatedMobileOTP=generateOTP();generatedEmailOTP=generateOTP();
+  showStage('stage-otp');otpMethod='mobile';
+  document.querySelectorAll('.otp-mtab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  updateOTPDisplay();updateOTPSentInfo();startOTPTimer();clearOTPBoxes();
+  setTimeout(()=>document.getElementById('otp0').focus(),400);
+}
+function showStage(id){document.querySelectorAll('.auth-stage').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function switchOTPMethod(m,btn){otpMethod=m;document.querySelectorAll('.otp-mtab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');updateOTPDisplay();updateOTPSentInfo();startOTPTimer();clearOTPBoxes();setTimeout(()=>document.getElementById('otp0').focus(),300);}
+function updateOTPDisplay(){
+  const ph=document.getElementById('lphone').value.replace(/\D/g,''),em=document.getElementById('lemail').value;
+  const label=document.getElementById('otp-display-label'),code=document.getElementById('otp-display-code'),note=document.getElementById('otp-display-note');
+  if(otpMethod==='mobile'){label.textContent='Your Mobile OTP';code.textContent=generatedMobileOTP.split('').join(' ');note.innerHTML=`📱 Sent to <b>+91 ${ph.slice(-10)}</b> · Expires in <b id="otp-exp-seconds">${otpSeconds}</b>s`;}
+  else{const m=em.replace(/(.{2}).+(@)/,'$1***$2');label.textContent='Your Email OTP';code.textContent=generatedEmailOTP.split('').join(' ');note.innerHTML=`📧 Sent to <b>${m}</b> · Expires in <b id="otp-exp-seconds">${otpSeconds}</b>s`;}
+}
+function updateOTPSentInfo(){const ph=document.getElementById('lphone').value.replace(/\D/g,''),em=document.getElementById('lemail').value;if(otpMethod==='mobile'){document.getElementById('otp-sent-info').innerHTML='<span style="font-size:1.2rem">📱</span><span>OTP sent to <b>+91 '+ph.slice(-10)+'</b></span>';}else{const m=em.replace(/(.{2}).+(@)/,'$1***$2');document.getElementById('otp-sent-info').innerHTML='<span style="font-size:1.2rem">📧</span><span>OTP sent to <b>'+m+'</b></span>';}}
+function startOTPTimer(){
+  clearInterval(otpTimerInterval);otpSeconds=30;
+  const bar=document.getElementById('otp-progress-bar'),cd=document.getElementById('otp-countdown'),rb=document.getElementById('resend-btn');
+  if(rb)rb.disabled=true;
+  otpTimerInterval=setInterval(()=>{
+    otpSeconds--;if(bar)bar.style.width=(otpSeconds/30*100)+'%';if(cd)cd.textContent=otpSeconds;
+    const e=document.getElementById('otp-exp-seconds');if(e)e.textContent=otpSeconds;
+    if(otpSeconds<=0){clearInterval(otpTimerInterval);if(rb)rb.disabled=false;generatedMobileOTP=generateOTP();generatedEmailOTP=generateOTP();updateOTPDisplay();toast('⏱️ OTP expired! New generated');}
+  },1000);
+}
+function resendOTP(){generatedMobileOTP=generateOTP();generatedEmailOTP=generateOTP();startOTPTimer();clearOTPBoxes();updateOTPDisplay();setTimeout(()=>document.getElementById('otp0').focus(),300);toast(otpMethod==='mobile'?'📱 New OTP sent to mobile!':'📧 New OTP sent to email!');}
+function clearOTPBoxes(){for(let i=0;i<6;i++){const b=document.getElementById('otp'+i);if(b){b.value='';b.classList.remove('filled');}}}
+function otpInput(idx,el){if(el.value.length===1){el.classList.add('filled');if(idx<5)document.getElementById('otp'+(idx+1)).focus();let full=true;for(let i=0;i<6;i++)if(!document.getElementById('otp'+i).value)full=false;if(full)setTimeout(()=>verifyOTP(),300);}else el.classList.remove('filled');}
+function otpKey(idx,e){if(e.key==='Backspace'&&!document.getElementById('otp'+idx).value&&idx>0)document.getElementById('otp'+(idx-1)).focus();}
+function verifyOTP(){
+  let entered='';for(let i=0;i<6;i++)entered+=document.getElementById('otp'+i).value;
+  if(entered.length<6){toast('❌ Enter all 6 digits');return;}
+  const expected=otpMethod==='mobile'?generatedMobileOTP:generatedEmailOTP;
+  if(entered!==expected){document.querySelectorAll('.otp-box').forEach(b=>{b.style.animation='shake .4s ease';b.style.borderColor='#ef4444';});setTimeout(()=>document.querySelectorAll('.otp-box').forEach(b=>{b.style.animation='';b.style.borderColor='';}),400);toast('❌ Incorrect OTP! Check above');return;}
+  clearInterval(otpTimerInterval);toast('✅ OTP Verified!');
+  const r=document.getElementById('az3-role');if(r)r.innerHTML=currentRole==='admin'?'🛡️ Admin: Full Access':'👤 User: Order & Track';
+  showStage('stage-authz');playAuthzAnimation();
+}
+function goBack(){clearInterval(otpTimerInterval);showStage('stage-login');}
+function playAuthzAnimation(){
+  ['az1','az2','az3','az4'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.opacity='0';e.style.transform='translateX(-20px)';}});
+  const btn=document.getElementById('continue-app-btn');btn.style.opacity='0';btn.style.pointerEvents='none';
+  ['az1','az2','az3','az4'].forEach((id,i)=>{setTimeout(()=>{const e=document.getElementById(id);if(e){e.style.opacity='1';e.style.transform='translateX(0)';e.style.transition='.5s ease';}},i*700+300);});
+  setTimeout(()=>{btn.style.opacity='1';btn.style.pointerEvents='auto';btn.style.transition='.5s ease';},4*700+500);
+}
+function enterApp(){
+  document.getElementById('auth-wrapper').style.display='none';
+  if(currentRole==='admin'){document.getElementById('admin-app').style.display='block';initAdmin();}
+  else{document.getElementById('user-app').style.display='block';document.getElementById('chat-float').style.display='block';document.getElementById('wa-float').style.display='flex';initRatings();renderFbar();renderMenu();populateAreas();setTimeout(initMaps,400);populateSettingsAreas();}
+}
+function logout(){document.getElementById('auth-wrapper').style.display='block';document.getElementById('user-app').style.display='none';document.getElementById('admin-app').style.display='none';document.getElementById('chat-float').style.display='none';document.getElementById('wa-float').style.display='none';closeSettings();cart={};updateCart();clearOTPBoxes();showStage('stage-login');toast('👋 Logged out successfully!');}
+
+// NAV
+function goSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});closeMobileMenu();closePtsPopup();}
+function toggleMobileMenu(){document.getElementById('mobile-menu').classList.toggle('open');document.getElementById('hamburger').classList.toggle('open');}
+function closeMobileMenu(){document.getElementById('mobile-menu').classList.remove('open');document.getElementById('hamburger').classList.remove('open');}
+function mobileNav(id){goSec(id);}
+function setBnav(el){document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function togglePtsPopup(){document.getElementById('pts-popup').classList.toggle('open');}
+function closePtsPopup(){document.getElementById('pts-popup').classList.remove('open');}
+document.addEventListener('click',e=>{const pp=document.getElementById('pts-popup');if(pp&&pp.classList.contains('open')&&!pp.contains(e.target)&&!e.target.closest('.pts-pill'))closePtsPopup();});
+function updatePointsUI(){const v=userPoints;['user-pts','mob-pts','udash-pts','pts-big-num','pts-current'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=v;});const nt=Math.ceil(v/500)*500,pct=Math.min(100,(v%500)/500*100);const pn=document.getElementById('pts-next');if(pn)pn.textContent=nt-v;['pts-bar','dash-pts-bar'].forEach(id=>{const b=document.getElementById(id);if(b)b.style.width=pct+'%';});}
+
+// SETTINGS
+function openSettings(){const p=document.getElementById('settings-panel');if(p)p.classList.add('open');}
+function closeSettings(){const p=document.getElementById('settings-panel');if(p)p.classList.remove('open');}
+function populateSettingsAreas(){const s=document.getElementById('set-area');if(!s||s.options.length>1)return;hydAreas.forEach(a=>{const o=document.createElement('option');o.value=a.n;o.textContent=a.n;s.appendChild(o);});}
+function saveSettings(){toast('✅ Settings saved successfully!');closeSettings();}
+
+// MENU
+function renderFbar(){const bar=document.getElementById('fbar');bar.innerHTML=['all',...Object.keys(catMeta)].map(c=>`<button class="ftab${c===filter?' active':''}" onclick="setFilter('${c}',this)">${c==='all'?'All ☕':`${catMeta[c].i} ${catMeta[c].l}`}</button>`).join('');}
+function setFilter(cat,btn){filter=cat;pg=1;search='';document.getElementById('search-inp').value='';document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');renderMenu();}
+function doSearch(v){search=v.toLowerCase();pg=1;filter='all';document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.ftab')[0]?.classList.add('active');renderMenu();}
+function getItems(){return menuItems.filter(i=>{const mc=filter==='all'||i.c===filter,ms=!search||(i.name.toLowerCase().includes(search)||i.d.toLowerCase().includes(search));return mc&&ms;});}
+const PER=20,ADM_PER=15;
+function renderMenu(){
+  const all=getItems(),total=all.length,totalPg=Math.ceil(total/PER)||1;
+  if(pg>totalPg)pg=1;
+  const items=all.slice((pg-1)*PER,pg*PER),grid=document.getElementById('menu-grid');
+  if(!items.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)">No items found ☕</div>';document.getElementById('pagination').innerHTML='';return;}
+  grid.innerHTML=items.map((it,idx)=>{
+    const avg=getAvgRating(it.id),r=itemRatings[it.id];
+    const rh=avg>0?`<div class="mcard-rating"><span class="stars">${renderStars(avg)}</span><span class="rating-val">${avg.toFixed(1)} (${r.count})</span></div>`:`<div class="mcard-rating"><span style="font-size:.63rem;color:var(--muted)">Not rated yet</span></div>`;
+    return `<div class="mcard" style="animation-delay:${idx*.03}s">
+      <div class="mcard-img">${it.e}${it.b?`<div class="mcard-badge">${it.b}</div>`:''}</div>
+      <div class="mcard-body">
+        <div class="mcard-cat">${catMeta[it.c]?.i||''} ${catMeta[it.c]?.l||it.c}</div>
+        <div class="mcard-name" title="${it.name}">${it.name}</div>
+        <div class="mcard-desc">${it.d}</div>
+        ${rh}
+        <div class="mcard-foot">
+          <span class="mcard-price">₹${it.p}</span>
+          <div style="display:flex;gap:5px;align-items:center">
+            <button class="rate-btn" onclick="openRatingModal(${it.id})" title="Rate">⭐</button>
+            ${it.s?`<button class="add-btn" onclick="addToCart(${it.id})">+ Add</button>`:'<span class="oos-tag">Out of Stock</span>'}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  renderPg(totalPg,total);
+}
+function renderPg(totalPg,total){
+  const el=document.getElementById('pagination');if(totalPg<=1){el.innerHTML='';return;}
+  let h='';
+  if(pg>1)h+=`<button class="pg-btn" onclick="goPage(${pg-1})">‹</button>`;
+  for(let i=Math.max(1,pg-2);i<=Math.min(totalPg,pg+2);i++)h+=`<button class="pg-btn${i===pg?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  if(pg<totalPg)h+=`<button class="pg-btn" onclick="goPage(${pg+1})">›</button>`;
+  h+=`<span class="pg-info">Pg ${pg}/${totalPg} · ${total} items</span>`;
+  el.innerHTML=h;
+}
+function goPage(p){pg=p;renderMenu();document.getElementById('menu-sec').scrollIntoView({behavior:'smooth'});}
+
+// RATING
+const ratingMessages=['','😕 Not satisfied','😐 It was okay','🙂 Pretty good!','😊 Really liked it!','🤩 Absolutely loved it!'];
+function openRatingModal(id){currentRatingId=id;currentRating=0;const it=menuItems.find(i=>i.id===id);if(!it)return;document.getElementById('rating-emoji').textContent=it.e;document.getElementById('rating-item-name').textContent=it.name;document.getElementById('rating-msg').textContent='Tap a star to rate';document.querySelectorAll('.rstar').forEach(s=>s.classList.remove('active'));document.getElementById('rating-modal').classList.add('open');}
+function setRating(v){currentRating=v;document.querySelectorAll('.rstar').forEach((s,i)=>s.classList.toggle('active',i<v));document.getElementById('rating-msg').textContent=ratingMessages[v]||'';}
+function submitRating(){if(!currentRating){toast('❌ Please select a rating!');return;}if(!itemRatings[currentRatingId])itemRatings[currentRatingId]={count:0,total:0};itemRatings[currentRatingId].count++;itemRatings[currentRatingId].total+=currentRating;closeRatingModal();renderMenu();userPoints+=2;updatePointsUI();toast(`⭐ Rated ${currentRating}★ +2 bonus points!`);}
+function closeRatingModal(){document.getElementById('rating-modal').classList.remove('open');currentRatingId=null;currentRating=0;}
+
+// CART
+function addToCart(id){const it=menuItems.find(i=>i.id===id);if(!it||!it.s){toast('❌ Out of stock!');return;}if(!cart[id])cart[id]={...it,qty:0};cart[id].qty++;updateCart();toast(`${it.e} ${it.name} added!`);const earned=Math.ceil(it.p/100)*5;userPoints+=earned;updatePointsUI();}
+function addById(id){addToCart(id);}
+function updateCart(){const cnt=Object.values(cart).reduce((a,b)=>a+b.qty,0);['cart-count','mob-cart-count'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=cnt;});renderCartBody();}
+function renderCartBody(){
+  const body=document.getElementById('cart-body'),foot=document.getElementById('cart-footer');
+  const items=Object.values(cart).filter(i=>i.qty>0);
+  if(!items.length){body.innerHTML='<p style="text-align:center;color:var(--muted);padding:30px 0">Your cart is empty ☕</p>';foot.style.display='none';return;}
+  body.innerHTML=items.map(it=>`<div class="ci"><div class="ci-e">${it.e}</div><div class="ci-info"><div class="ci-nm">${it.name}</div><div class="ci-pr">₹${it.p} × ${it.qty} = ₹${it.p*it.qty}</div></div><div class="qty-w"><button class="qbtn" onclick="chQty(${it.id},-1)">−</button><span class="qnum">${it.qty}</span><button class="qbtn" onclick="chQty(${it.id},1)">+</button></div></div>`).join('');
+  const sub=items.reduce((a,b)=>a+b.p*b.qty,0),gst=Math.round(sub*.05),tot=sub+40+gst;
+  ['ct-sub','ps-sub'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='₹'+sub;});
+  ['ct-gst','ps-gst'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='₹'+gst;});
+  ['ct-tot','ps-tot'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='₹'+tot;});
+  const pb=document.getElementById('pay-total-btn');if(pb)pb.textContent='₹'+tot;
+  foot.style.display='block';
+}
+function chQty(id,d){if(!cart[id])return;cart[id].qty+=d;if(cart[id].qty<=0)delete cart[id];updateCart();}
+function openCart(){document.getElementById('cart-overlay').classList.add('open');document.getElementById('cart-drawer').classList.add('open');renderCartBody();}
+function closeCart(){document.getElementById('cart-overlay').classList.remove('open');document.getElementById('cart-drawer').classList.remove('open');}
+function closeCartDrawer(){closeCart();}
+
+// PAYMENT
+function openPayModal(){if(!Object.values(cart).filter(i=>i.qty>0).length){toast('Cart is empty!');return;}closeCart();renderCartBody();document.getElementById('pay-modal').classList.add('open');}
+function selPay(el,m){payMethod=m;document.querySelectorAll('.popt').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');document.getElementById('upi-wrap').style.display=m==='upi'?'block':'none';document.getElementById('card-wrap').style.display=m==='card'?'block':'none';}
+function fmtCard(i){let v=i.value.replace(/\D/g,'').substring(0,16);i.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function fmtExp(i){let v=i.value.replace(/\D/g,'');if(v.length>=2)v=v.slice(0,2)+'/'+v.slice(2,4);i.value=v;}
+function fmtPhone(i){i.value=i.value.replace(/\D/g,'').substring(0,12);}
+function confirmPay(){
+  const nm=document.getElementById('pay-name').value.trim(),ph=document.getElementById('pay-phone').value.trim(),ad=document.getElementById('pay-addr').value.trim(),ar=document.getElementById('pay-area').value;
+  if(!nm){toast('❌ Enter your name');return;}if(ph.length<10){toast('❌ Enter valid phone');return;}if(!ad){toast('❌ Enter delivery address');return;}if(!ar){toast('❌ Select your area');return;}
+  if(payMethod==='upi'){const u=document.getElementById('upi-id').value.trim();if(!u.includes('@')){toast('❌ Enter valid UPI ID');return;}}
+  if(payMethod==='card'){const n=document.getElementById('card-num').value.replace(/\s/g,'');if(n.length<16){toast('❌ Enter 16-digit card number');return;}if(!document.getElementById('card-exp').value.match(/\d{2}\/\d{2}/)){toast('❌ Enter valid expiry MM/YY');return;}if(document.getElementById('card-cvv').value.length<3){toast('❌ Enter 3-digit CVV');return;}}
+  const items=Object.values(cart).filter(i=>i.qty>0),sub=items.reduce((a,b)=>a+b.p*b.qty,0),gst=Math.round(sub*.05),tot=sub+40+gst;
+  const oid='HYD-'+Math.floor(90000+Math.random()*9000);
+  document.getElementById('pay-modal').classList.remove('open');document.getElementById('suc-modal').classList.add('open');
+  document.getElementById('suc-oid').textContent='Order #'+oid;
+  document.getElementById('suc-details').innerHTML=`${nm} · ${ar} · ₹${tot} · ${payMethod.toUpperCase()}<br><span style="color:var(--acc2);font-weight:700">Est. delivery: 20–30 mins</span>`;
+  let msg=`Hi Coffee Paradise! 🙏\nOrder #${oid}\n👤 ${nm}\n📍 ${ar}, Hyderabad\n\n`;
+  items.forEach(i=>msg+=`• ${i.e} ${i.name} × ${i.qty} = ₹${i.p*i.qty}\n`);msg+=`\nTotal: ₹${tot} · ${payMethod.toUpperCase()}`;
+  document.getElementById('suc-wa').href='https://wa.me/919550700410?text='+encodeURIComponent(msg);
+  const pts=Math.floor(tot/10);userPoints+=pts;updatePointsUI();cart={};updateCart();toast(`✅ Order placed! #${oid} · +${pts} pts earned!`);
+}
+function waOrder(){const items=Object.values(cart).filter(i=>i.qty>0);if(!items.length){toast('Cart is empty!');return;}const sub=items.reduce((a,b)=>a+b.p*b.qty,0);let msg='Hi Coffee Paradise! 🙏\n\n';items.forEach(i=>msg+=`• ${i.e} ${i.name} × ${i.qty} = ₹${i.p*i.qty}\n`);msg+=`\nTotal: ₹${sub+40}\nPlease confirm!`;window.open('https://wa.me/919550700410?text='+encodeURIComponent(msg),'_blank');}
+
+// MAPS
+function populateAreas(){
+  const s=document.getElementById('pay-area'),c=document.getElementById('achips');
+  hydAreas.forEach(a=>{const o=document.createElement('option');o.value=a.n;o.textContent=a.n;s.appendChild(o);});
+  c.innerHTML=hydAreas.map(a=>`<div class="achip" onclick="flyTo(${a.lat},${a.lng},'${a.n}')">${a.n}</div>`).join('');
+}
+let _hmap=null,_dmap=null;
+function initMaps(){
+  try{_dmap=L.map('dmap').setView([17.4712,78.3998],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(_dmap);const mk=t=>L.divIcon({html:`<div style="font-size:1.8rem;filter:drop-shadow(0 2px 8px #7c3aed88)">${t}</div>`,className:'',iconAnchor:[16,16]});L.marker([17.4712,78.3998],{icon:mk('☕')}).addTo(_dmap).bindPopup('<b>☕ Coffee Paradise HQ</b><br>KPHB Colony').openPopup();L.marker([17.475,78.412],{icon:mk('🚴')}).addTo(_dmap).bindPopup('🚴 <b>Ravi Kumar</b><br>En route · ETA 12 min');L.marker([17.48,78.42],{icon:mk('🏠')}).addTo(_dmap).bindPopup('🏠 Your delivery location');L.polyline([[17.4712,78.3998],[17.475,78.412],[17.48,78.42]],{color:'#7c3aed',weight:4,dashArray:'8,5',opacity:.9}).addTo(_dmap);}catch(ex){console.warn('dmap',ex);}
+  try{const clrs=['#7c3aed','#ec4899','#f59e0b','#10b981','#06b6d4','#a855f7','#fbbf24','#ef4444','#8b5cf6','#14b8a6'];_hmap=L.map('hmap').setView([17.44,78.42],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OSM'}).addTo(_hmap);hydAreas.forEach((a,i)=>{const m=L.circleMarker([a.lat,a.lng],{radius:12,fillColor:clrs[i%clrs.length],color:'#fff',weight:2.5,fillOpacity:.9}).addTo(_hmap);m.bindPopup(`<b style="color:#222">☕ ${a.n}</b><br>We deliver here!<br><a href="https://wa.me/919550700410?text=Order%20to%20${encodeURIComponent(a.n)}" target="_blank" style="color:#25d366;font-weight:bold">💬 WhatsApp Order</a>`);});}catch(ex){console.warn('hmap',ex);}
+}
+function flyTo(lat,lng,name){document.getElementById('hmap').scrollIntoView({behavior:'smooth'});toast(`📍 Flying to ${name}!`);if(_hmap)setTimeout(()=>_hmap.flyTo([lat,lng],15,{duration:1.5}),400);}
+
+// CHAT
+const chatR={menu:'We have 150+ items from ₹49! Espresso, Lattes, Iced, Tea, Snacks & more ☕',price:'Prices from ₹49 to ₹299. All in Indian Rupees!',delivery:'Delivering across 25+ Hyderabad areas in 30 mins 🚀',track:'Check Track Order section for live GPS tracking! 📍',whatsapp:'Order via WhatsApp: +91 95507 00410 💬',hours:'Mon–Fri 6AM–10PM, Sat–Sun 7AM–11PM ⏰',payment:'UPI, GPay, Cards, Net Banking & COD accepted! 💳',area:'KPHB, Hitech City, Gachibowli, Madhapur & 20+ more! 📍',settings:'Tap ⚙️ in the nav to access your settings! Customize notifications, payments and more.',rating:'Click the ⭐ button on any item to rate your coffee! Earn 2 bonus points per rating 🌟',points:'Earn 5 pts per ₹100 spent + 2 pts per rating! 500 pts = Free coffee! ⭐',default:'WhatsApp us at +91 95507 00410 for quick help ☕'};
+function toggleChat(){document.getElementById('cbox').classList.toggle('open');}
+function sendChat(){const inp=document.getElementById('cinp'),msg=inp.value.trim();if(!msg)return;const ms=document.getElementById('cmsgs');ms.innerHTML+=`<div class="cmsg u">${msg}</div>`;inp.value='';const k=Object.keys(chatR).find(k=>msg.toLowerCase().includes(k))||'default';setTimeout(()=>{ms.innerHTML+=`<div class="cmsg">${chatR[k]}</div>`;ms.scrollTop=ms.scrollHeight;},500);ms.scrollTop=ms.scrollHeight;}
+
+// ADMIN NOTIFICATION
+function toggleNotif(){document.getElementById('notif-panel').classList.toggle('open');}
+document.addEventListener('click',e=>{const np=document.getElementById('notif-panel');if(np&&np.classList.contains('open')&&!np.contains(e.target)&&!e.target.closest('[onclick*="toggleNotif"]'))np.classList.remove('open');});
+
+// ADMIN
+function initAdmin(){document.getElementById('adm-cnt').textContent=menuItems.length;renderOvOrders();renderRevChart();renderOvRiders();renderAreaChart();}
+function showTab(tab){
+  document.querySelectorAll('[id^="atab-"]').forEach(e=>e.style.display='none');
+  const el=document.getElementById('atab-'+tab);if(el)el.style.display='block';
+  document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('active'));
+  const tabs={overview:0,'menu-mgmt':1,'add-item':2,orders:3,riders:4,analytics:5,customers:6,promo:7,admSettings:8};
+  const items=document.querySelectorAll('.sb-item');if(items[tabs[tab]])items[tabs[tab]].classList.add('active');
+  if(tab==='menu-mgmt'){renderAdmTable();renderAdmCatFilter();}
+  if(tab==='add-item')renderRecent();
+  if(tab==='orders')renderOrders();
+  if(tab==='riders')renderRiders();
+  if(tab==='analytics')renderAnalytics();
+  if(tab==='customers')renderCustomers();
+  if(tab==='promo')renderPromos();
+}
+function renderOvOrders(){const el=document.getElementById('ov-orders');if(!el)return;[{id:'HYD-98241',u:'Ananya · Madhapur',t:349,st:'new'},{id:'HYD-98240',u:'Rahul · Gachibowli',t:189,st:'prep'},{id:'HYD-98239',u:'Priya · Hitech City',t:429,st:'out'},{id:'HYD-98238',u:'Kiran · Jubilee Hills',t:219,st:'done'},{id:'HYD-98237',u:'Sai · Banjara Hills',t:159,st:'done'}].forEach(o=>{el.innerHTML+='<div class="orow"><span class="oid">#'+o.id+'</span><span class="ouser">'+o.u+'</span><span class="oamt">₹'+o.t+'</span><span class="ostatus s-'+o.st+'">'+{new:'New',prep:'Preparing',out:'On Way',done:'Delivered'}[o.st]+'</span></div>';});}
+function renderOvRiders(){const el=document.getElementById('ov-riders');if(!el)return;[{nm:'Ravi Kumar',area:'Madhapur',del:12},{nm:'Suresh Reddy',area:'Gachibowli',del:9},{nm:'Kiran Babu',area:'KPHB',del:14}].forEach(r=>{el.innerHTML+=`<div class="orow"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🧑‍🍳</div><div style="flex:1"><div style="font-weight:600;font-size:.8rem">${r.nm}</div><div style="font-size:.66rem;color:var(--muted)">${r.area} · ${r.del} deliveries</div></div></div>`;});}
+function renderRevChart(){const el=document.getElementById('rev-chart');if(!el)return;el.innerHTML=[['Latte',68],['Espresso',52],['Iced',56],['Specialty',40],['Snacks',32]].map(([l,v])=>`<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-track"><div class="bar-fill" style="--w:${v}%"></div></div><div class="bar-val">₹${v}K</div></div>`).join('');}
+function renderAreaChart(){const el=document.getElementById('area-chart');if(!el)return;el.innerHTML=[['Hitech City',218],['Gachibowli',189],['Madhapur',174],['Kondapur',145],['Banjara H.',132]].map(([l,v])=>`<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-track"><div class="bar-fill" style="--w:${v/218*100}%"></div></div><div class="bar-val">${v}</div></div>`).join('');}
+function renderAnalytics(){const dc=document.getElementById('daily-chart');if(dc)dc.innerHTML=[['Mon',180],['Tue',220],['Wed',195],['Thu',310],['Fri',280],['Sat',420],['Sun',380]].map(([l,v])=>`<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-track"><div class="bar-fill" style="--w:${v/420*100}%"></div></div><div class="bar-val">₹${v}K</div></div>`).join('');const pp=document.getElementById('popular-chart');if(pp)pp.innerHTML=[['Cold Brew',342],['Caramel Latte',298],['Frappuccino',276],['Tiramisu',241],['Filter Kaapi',220]].map(([l,v])=>`<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-track"><div class="bar-fill" style="--w:${v/342*100}%"></div></div><div class="bar-val">${v}</div></div>`).join('');const ac=document.getElementById('area-chart2');if(ac)ac.innerHTML=[['Hitech City',218],['Gachibowli',189],['Madhapur',174],['Kondapur',145],['Jubilee H.',132]].map(([l,v])=>`<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-track"><div class="bar-fill" style="--w:${v/218*100}%"></div></div><div class="bar-val">${v}</div></div>`).join('');const pc=document.getElementById('pay-chart');if(pc)pc.innerHTML=[['UPI/GPay',65],['Card',18],['Net Banking',9],['COD',8]].map(([l,v])=>`<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-track"><div class="bar-fill" style="--w:${v}%"></div></div><div class="bar-val">${v}%</div></div>`).join('');}
+function renderCustomers(){const el=document.getElementById('customers-list');if(!el)return;el.innerHTML=[{nm:'Ananya Sharma',ord:47,spent:'₹8,420',tier:'Gold'},{nm:'Rahul Mehta',ord:32,spent:'₹5,630',tier:'Silver'},{nm:'Priya Reddy',ord:28,spent:'₹4,920',tier:'Silver'},{nm:'Kiran Babu',ord:21,spent:'₹3,780',tier:'Bronze'},{nm:'Sai Kumar',ord:18,spent:'₹2,940',tier:'Bronze'}].map(c=>`<div class="orow"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pink));display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0">👤</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.8rem">${c.nm}</div><div style="font-size:.66rem;color:var(--muted)">${c.ord} orders · ${c.spent}</div></div><span style="background:var(--acc2);color:var(--bg);font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:10px">${c.tier}</span></div>`).join('');}
+let promos=[{code:'COFFEE20',disc:20,min:200,exp:'2025-06-30',desc:'20% off above ₹200'},{code:'NEWUSER50',disc:50,min:100,exp:'2025-12-31',desc:'50% off for new users'},{code:'WEEKEND10',disc:10,min:150,exp:'2025-03-31',desc:'10% off weekends'}];
+function renderPromos(){const el=document.getElementById('promo-list');if(!el)return;el.innerHTML=promos.map((p,i)=>`<div class="orow"><div style="font-family:var(--font-s);font-size:1rem;color:var(--acc2);letter-spacing:2px;min-width:100px">${p.code}</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.8rem">${p.desc}</div><div style="font-size:.66rem;color:var(--muted)">Min ₹${p.min} · Expires ${p.exp}</div></div><span class="ostatus s-out">${p.disc}% OFF</span><button class="danger-btn" onclick="promos.splice(${i},1);renderPromos();toast('Promo deleted!')">🗑️</button></div>`).join('');}
+function createPromo(){const code=document.getElementById('promo-code').value.trim(),disc=parseInt(document.getElementById('promo-disc').value),min=parseInt(document.getElementById('promo-min').value)||0,exp=document.getElementById('promo-exp').value,desc=document.getElementById('promo-desc').value.trim();if(!code||!disc){toast('❌ Code and discount required!');return;}promos.push({code:code.toUpperCase(),disc,min,exp,desc});renderPromos();toast(`🎟️ Promo "${code.toUpperCase()}" created!`);['promo-code','promo-disc','promo-min','promo-exp','promo-desc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});}
+function renderAdmCatFilter(){const s=document.getElementById('adm-cat-f');if(!s)return;s.innerHTML='<option value="all">All Categories</option>'+Object.entries(catMeta).map(([k,v])=>`<option value="${k}">${v.i} ${v.l}</option>`).join('');}
+function renderAdmTable(){
+  const srch=(document.getElementById('adm-search')?.value||'').toLowerCase(),catF=document.getElementById('adm-cat-f')?.value||'all';
+  const filtered=menuItems.filter(i=>{const ms=!srch||(i.name.toLowerCase().includes(srch)||i.c.includes(srch)),mc=catF==='all'||i.c===catF;return ms&&mc;});
+  const tot=filtered.length,totPg=Math.ceil(tot/ADM_PER)||1;if(admPg>totPg)admPg=1;
+  const items=filtered.slice((admPg-1)*ADM_PER,admPg*ADM_PER);
+  const cnt=document.getElementById('item-cnt');if(cnt)cnt.innerHTML=`<span style="font-size:.7rem;color:var(--muted)">(${tot} items)</span>`;
+  const tbody=document.getElementById('adm-tbody');if(!tbody)return;
+  tbody.innerHTML=items.map((it,idx)=>{const avg=getAvgRating(it.id);const r=itemRatings[it.id];return`<tr><td style="color:var(--muted);font-size:.68rem">${(admPg-1)*ADM_PER+idx+1}</td><td><div style="font-size:1.4rem;line-height:1">${it.e}</div><div style="font-weight:600;font-size:.76rem;margin-top:2px">${it.name}</div></td><td><span class="icat">${catMeta[it.c]?.i} ${catMeta[it.c]?.l||it.c}</span></td><td class="iprice">₹${it.p}</td><td style="font-size:.7rem;color:var(--acc2)">${avg>0?avg.toFixed(1)+'⭐ ('+r.count+')':'—'}</td><td>${it.s?'<span class="stock-on">✅ In Stock</span>':'<span class="stock-off">❌ Out of Stock</span>'}</td><td><div class="td-acts"><button class="edit-btn" onclick="openEdit(${it.id})">✏️</button><button class="danger-btn" onclick="delItem(${it.id})">🗑️</button><button class="edit-btn" onclick="togStock(${it.id})">${it.s?'Disable':'Enable'}</button></div></td></tr>`;}).join('');
+  renderAdmPg(totPg,tot);
+}
+function renderAdmPg(totPg,tot){const el=document.getElementById('adm-pg');if(!el)return;if(totPg<=1){el.innerHTML='';return;}let h='';if(admPg>1)h+=`<button class="pg-btn" onclick="goAdmPg(${admPg-1})">‹</button>`;for(let i=Math.max(1,admPg-2);i<=Math.min(totPg,admPg+2);i++)h+=`<button class="pg-btn${i===admPg?' active':''}" onclick="goAdmPg(${i})">${i}</button>`;if(admPg<totPg)h+=`<button class="pg-btn" onclick="goAdmPg(${admPg+1})">›</button>`;h+=`<span class="pg-info">Pg ${admPg}/${totPg} · ${tot} items</span>`;el.innerHTML=h;}
+function goAdmPg(p){admPg=p;renderAdmTable();}
+function addItem(){const nm=document.getElementById('ai-name').value.trim(),cat=document.getElementById('ai-cat').value,price=parseInt(document.getElementById('ai-price').value),orig=parseInt(document.getElementById('ai-orig').value)||null,em=document.getElementById('ai-emoji').value.trim()||'☕',badge=document.getElementById('ai-badge').value.trim()||null,desc=document.getElementById('ai-desc').value.trim(),stk=parseInt(document.getElementById('ai-stock').value);if(!nm){toast('❌ Name required!');return;}if(!price||price<1){toast('❌ Valid price required!');return;}if(!desc){toast('❌ Description required!');return;}const nid=Math.max(...menuItems.map(i=>i.id))+1;menuItems.push({id:nid,name:nm,c:cat,p:price,op:orig,e:em,b:badge,d:desc,s:stk});document.getElementById('adm-cnt').textContent=menuItems.length;toast(`✅ "${nm}" added to menu!`);clearForm();renderRecent();}
+function clearForm(){['ai-name','ai-price','ai-orig','ai-emoji','ai-badge','ai-desc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('ai-stock').value='1';}
+function renderRecent(){const el=document.getElementById('recent-added');if(!el)return;el.innerHTML=menuItems.slice(-5).reverse().map(it=>`<div class="orow"><span style="font-size:1.5rem">${it.e}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.8rem">${it.name}</div><div style="font-size:.66rem;color:var(--muted)">${catMeta[it.c]?.l} · ${it.d.slice(0,40)}...</div></div><div class="iprice">₹${it.p}</div><span style="font-size:.66rem;color:${it.s?'var(--grn)':'var(--red)'}">${it.s?'✅':'❌'}</span></div>`).join('');}
+function openEdit(id){const it=menuItems.find(i=>i.id===id);if(!it)return;document.getElementById('edit-id').value=id;document.getElementById('edit-name').value=it.name;document.getElementById('edit-cat').value=it.c;document.getElementById('edit-price').value=it.p;document.getElementById('edit-emoji').value=it.e;document.getElementById('edit-badge').value=it.b||'';document.getElementById('edit-desc').value=it.d;document.getElementById('edit-stock').value=it.s;document.getElementById('edit-modal').classList.add('open');}
+function saveEdit(){const id=parseInt(document.getElementById('edit-id').value),idx=menuItems.findIndex(i=>i.id===id);if(idx<0)return;menuItems[idx]={...menuItems[idx],name:document.getElementById('edit-name').value.trim(),c:document.getElementById('edit-cat').value,p:parseInt(document.getElementById('edit-price').value),e:document.getElementById('edit-emoji').value.trim(),b:document.getElementById('edit-badge').value.trim()||null,d:document.getElementById('edit-desc').value.trim(),s:parseInt(document.getElementById('edit-stock').value)};closeEditModal();toast(`✅ "${menuItems[idx].name}" updated!`);renderAdmTable();}
+function closeEditModal(){document.getElementById('edit-modal').classList.remove('open');}
+function delItem(id){const it=menuItems.find(i=>i.id===id);if(!confirm(`Delete "${it?.name}"?`))return;menuItems=menuItems.filter(i=>i.id!==id);document.getElementById('adm-cnt').textContent=menuItems.length;toast(`🗑️ "${it?.name}" deleted.`);renderAdmTable();}
+function togStock(id){const idx=menuItems.findIndex(i=>i.id===id);if(idx<0)return;menuItems[idx].s=menuItems[idx].s?0:1;toast(`${menuItems[idx].s?'✅ Enabled':'❌ Disabled'}: ${menuItems[idx].name}`);renderAdmTable();}
+function renderOrders(){const el=document.getElementById('orders-list');if(!el)return;el.innerHTML=[{id:'HYD-98241',u:'Ananya S',area:'Madhapur',items:'Frappuccino × 2',t:438,st:'new'},{id:'HYD-98240',u:'Rahul M',area:'Gachibowli',items:'Caramel Latte',t:229,st:'prep'},{id:'HYD-98239',u:'Priya K',area:'Hitech City',items:'Mocha + Cold Brew',t:438,st:'out'},{id:'HYD-98238',u:'Kiran B',area:'Jubilee Hills',items:'Frappuccino',t:259,st:'done'},{id:'HYD-98237',u:'Sai R',area:'Banjara Hills',items:'Latte',t:199,st:'done'}].map(o=>`<div class="orow"><span class="oid">#${o.id}</span><span class="ouser">${o.u} · ${o.area}</span><span style="font-size:.7rem;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.items}</span><span class="oamt">₹${o.t}</span><span class="ostatus s-${o.st}">${{new:'New',prep:'Preparing',out:'On Way',done:'Delivered'}[o.st]}</span></div>`).join('');}
+function renderRiders(){const el=document.getElementById('riders-list');if(!el)return;el.innerHTML=[{nm:'Ravi Kumar',ph:'+91 95507 00410',area:'Madhapur',del:12,rat:4.9},{nm:'Suresh Reddy',ph:'+91 98765 43210',area:'Gachibowli',del:9,rat:4.7},{nm:'Kiran Babu',ph:'+91 91234 56789',area:'KPHB',del:14,rat:4.8},{nm:'Mahesh Kumar',ph:'+91 90000 11111',area:'Kondapur',del:7,rat:4.6},{nm:'Vijay Nair',ph:'+91 87654 32109',area:'Jubilee Hills',del:11,rat:4.7}].map(r=>`<div class="orow"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">🧑‍🍳</div><div style="flex:1;min-width:90px"><div style="font-weight:700;font-size:.8rem">${r.nm}</div><div style="font-size:.66rem;color:var(--muted)">${r.area} · ⭐${r.rat} · ${r.del} deliveries</div><div style="font-size:.63rem;color:var(--muted)">${r.ph}</div></div><div style="display:flex;gap:5px;flex-wrap:wrap"><a href="tel:${r.ph.replace(/\s/g,'')}" class="link-a call-a" style="padding:6px 10px;font-size:.66rem">📞</a><a href="https://wa.me/${r.ph.replace(/\D/g,'')}" target="_blank" class="link-a wa-a" style="padding:6px 10px;font-size:.66rem">💬</a><button class="danger-btn" onclick="toast('Rider removed!')" style="font-size:.63rem">Remove</button></div></div>`).join('');}
+
+// TOAST
+function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3000);}
+
+// INIT
+updatePointsUI();
+</script>
+</body>
+</html>
